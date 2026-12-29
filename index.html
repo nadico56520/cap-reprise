@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08222d">
+  <meta name="description" content="Cap Reprise — 10 jours de fenêtres de planche à voile autour de la pleine mer à La Bassine (Guidel-Plage), Kerguelen (Ploemeur) et la Petite Mer de Gâvres. Pour chaque créneau, le spot à privilégier est indiqué selon le risque, la hauteur d'eau et l'orientation du vent.">
+  <title>Cap Reprise — Fenêtres de planche à voile à Guidel, Ploemeur et Gâvres</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ef9a5f'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%2308222d' stroke-width='5'/%3E%3Cpath d='M40 24l-6 13-13 6 6-13z' fill='%2308222d'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #10242c;
+      --ink-2: #1c3640;
+      --muted: #566b72;
+      --muted-2: #70848a;
+      --sand: #f5f1e8;
+      --sand-2: #ece7da;
+      --paper: #fffdf8;
+      --line: rgba(16, 36, 44, 0.10);
+      --line-strong: rgba(16, 36, 44, 0.16);
+      --ocean-950: #061922;
+      --ocean-900: #08222d;
+      --ocean-800: #0c303c;
+      --ocean-700: #12444d;
+      --teal: #0e7472;
+      --teal-soft: #e6f2f0;
+      --gold: #f4c16d;
+      --coral: #ef7b53;
+      --green-ink: #0d5d3c;
+      --green-bg: #e4f3e9;
+      --green-line: #b5dfc6;
+      --green-solid: #177a50;
+      --orange-ink: #8a4a06;
+      --orange-bg: #fdf0dc;
+      --orange-line: #f2d09f;
+      --orange-solid: #b85c0a;
+      --red-ink: #8f1f19;
+      --red-bg: #fbe6e3;
+      --red-line: #f0bdb7;
+      --red-solid: #c33a31;
+      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --container: 1240px;
+      --shadow-card: 0 16px 38px -26px rgba(8, 34, 45, 0.34), 0 1px 2px rgba(8, 34, 45, 0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background-color: var(--sand);
+      background-image:
+        radial-gradient(46rem 28rem at 8% 12%, rgba(244, 193, 109, 0.13), transparent 68%),
+        radial-gradient(40rem 30rem at 96% 32%, rgba(14, 116, 114, 0.09), transparent 70%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a { color: inherit; }
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+    :focus-visible { outline: 3px solid #1d8f8a; outline-offset: 3px; border-radius: 8px; }
+    .icon {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      flex: none;
+      vertical-align: middle;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .container { width: min(100% - 40px, var(--container)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal);
+      line-height: 1.35;
+    }
+    .eyebrow.light { color: rgba(244, 214, 160, 0.92); }
+    .risk-green  { --risk-ink: var(--green-ink);  --risk-bg: var(--green-bg);  --risk-line: var(--green-line);  --risk-solid: var(--green-solid); }
+    .risk-orange { --risk-ink: var(--orange-ink); --risk-bg: var(--orange-bg); --risk-line: var(--orange-line); --risk-solid: var(--orange-solid); }
+    .risk-red    { --risk-ink: var(--red-ink);    --risk-bg: var(--red-bg);    --risk-line: var(--red-line);    --risk-solid: var(--red-solid); }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+    @keyframes shimmer { 100% { transform: translateX(100%); } }
+
+    /* ============================== HERO ============================== */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 22px 0 116px;
+      color: #f9f4e8;
+      background:
+        radial-gradient(52rem 30rem at 88% -16%, rgba(244, 193, 109, 0.22), transparent 64%),
+        radial-gradient(40rem 30rem at 22% 120%, rgba(42, 139, 137, 0.32), transparent 70%),
+        linear-gradient(137deg, #051720 0%, #08242f 45%, #11424b 100%);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -220px;
+      right: -150px;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, rgba(248, 199, 116, 0.34), rgba(248, 199, 116, 0.08) 52%, transparent 70%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 46px rgba(255, 255, 255, 0.025), 0 0 0 96px rgba(255, 255, 255, 0.018);
+      pointer-events: none;
+    }
+    .hero-art {
+      position: absolute;
+      z-index: -1;
+      top: -60px;
+      right: -110px;
+      width: 720px;
+      height: 720px;
+      color: #d7efe9;
+      opacity: 0.11;
+      pointer-events: none;
+    }
+    .hero-wave { position: absolute; z-index: 2; left: 0; right: 0; bottom: -1px; width: 100%; height: 100px; display: block; color: var(--sand); pointer-events: none; }
+    .hero-inner { position: relative; z-index: 3; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; min-width: 0; }
+    .brand-mark {
+      width: 42px; height: 42px; flex: none; border-radius: 13px;
+      display: grid; place-items: center;
+      color: #08222d;
+      background: linear-gradient(145deg, #f7ce86 0%, #ef9a5f 55%, #ef7b53 100%);
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .brand-mark .icon { width: 24px; height: 24px; stroke-width: 1.9; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.12; min-width: 0; }
+    .brand-name { font-family: var(--font-display); font-weight: 600; font-size: 21px; letter-spacing: -0.015em; color: #fff9ec; }
+    .brand-sub { margin-top: 3px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(247, 242, 230, 0.58); white-space: nowrap; }
+    .topbar-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.065);
+      font-size: 11.5px; font-weight: 700; line-height: 1.2;
+      color: rgba(250, 246, 236, 0.88);
+    }
+    .live-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #79d7a4; box-shadow: 0 0 0 4px rgba(121, 215, 164, 0.18); }
+    .live-pill[data-state="loading"] .live-dot { background: var(--gold); box-shadow: 0 0 0 4px rgba(244, 193, 109, 0.18); animation: pulse 1.3s ease-in-out infinite; }
+    .live-pill[data-state="warn"] .live-dot { background: var(--gold); box-shadow: 0 0 0 4px rgba(244, 193, 109, 0.18); }
+    .live-pill[data-state="error"] .live-dot { background: #ff7f72; box-shadow: 0 0 0 4px rgba(255, 127, 114, 0.18); }
+    .refresh-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 14px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff9ec; font-size: 12px; font-weight: 800; line-height: 1.2;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .hero :focus-visible, .site-footer :focus-visible { outline-color: var(--gold); }
+    .refresh-btn:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.4); }
+    .refresh-btn:active { transform: translateY(1px); }
+    .refresh-btn:disabled { opacity: 0.7; cursor: progress; }
+    .refresh-btn .icon { width: 15px; height: 15px; stroke-width: 2; }
+    .refresh-btn.is-busy .icon { animation: spin 1s linear infinite; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(350px, 0.9fr);
+      gap: 44px;
+      align-items: end;
+      padding-top: 58px;
+    }
+    .hero-copy h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.5rem, 5.7vw, 4.5rem);
+      line-height: 0.97;
+      letter-spacing: -0.035em;
+      color: #fff9ec;
+    }
+    .hero-copy h1 em { font-weight: 500; font-style: italic; color: var(--gold); letter-spacing: -0.02em; }
+    .hero-lead { margin: 20px 0 0; max-width: 55ch; font-size: 15.5px; line-height: 1.68; color: rgba(247, 242, 230, 0.77); }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 11px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.045);
+      font-size: 11px; font-weight: 700; color: rgba(249, 245, 235, 0.84); line-height: 1.2;
+    }
+    .hero-tag .icon { width: 14px; height: 14px; color: var(--gold); stroke-width: 2; }
+
+    .spot-panel {
+      padding: 16px;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(4, 22, 29, 0.44);
+      box-shadow: 0 28px 54px -24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .spot-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 4px 11px; }
+    .spot-panel-head .eyebrow { margin: 0; }
+    .spot-count { font-size: 10.5px; font-weight: 700; color: rgba(248, 244, 234, 0.52); white-space: nowrap; }
+    .spot-picker { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    .spot-card {
+      position: relative; display: flex; align-items: flex-start; gap: 11px; width: 100%;
+      padding: 13px 13px 13px 12px; text-align: left;
+      border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fbf6eb;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .spot-card:hover { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.25); transform: translateY(-1px); }
+    .spot-card[aria-pressed="true"] {
+      background: #fbf6ea; color: var(--ink); border-color: transparent;
+      box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.5);
+    }
+    .spot-index { flex: none; min-width: 21px; padding-top: 3px; font-family: var(--font-display); font-size: 13px; font-weight: 600; line-height: 1; color: rgba(248, 244, 234, 0.45); }
+    .spot-card[aria-pressed="true"] .spot-index { color: var(--teal); }
+    .spot-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .spot-name { font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; }
+    .spot-city { font-size: 11px; font-weight: 700; color: rgba(248, 244, 234, 0.64); }
+    .spot-card[aria-pressed="true"] .spot-city { color: #4d646b; }
+    .spot-meta { display: flex; align-items: center; gap: 5px; margin-top: 3px; font-size: 10.5px; font-weight: 700; color: rgba(248, 244, 234, 0.56); }
+    .spot-card[aria-pressed="true"] .spot-meta { color: #2f5259; }
+    .spot-meta .icon { width: 13px; height: 13px; color: var(--gold); stroke-width: 2; }
+    .spot-card[aria-pressed="true"] .spot-meta .icon { color: var(--teal); }
+    .spot-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 9px; }
+    .spot-state { display: inline-flex; align-items: center; gap: 5px; font-size: 9px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(248, 244, 234, 0.55); white-space: nowrap; }
+    .spot-state::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%; background: #79d7a4; }
+    .spot-card[data-state="loading"] .spot-state::before { background: var(--gold); animation: pulse 1.2s ease-in-out infinite; }
+    .spot-card[data-state="partial"] .spot-state::before { background: var(--gold); }
+    .spot-card[data-state="error"] .spot-state::before { background: #ff7f72; }
+    .spot-card[aria-pressed="true"] .spot-state { color: #48636a; }
+    .spot-check { width: 27px; height: 27px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); color: transparent; }
+    .spot-check .icon { width: 15px; height: 15px; stroke-width: 2.5; }
+    .spot-card[aria-pressed="true"] .spot-check { background: var(--teal); border-color: transparent; color: #fff; }
+
+    /* ============================== QUICK READ ============================== */
+    .quick-read {
+      position: relative; z-index: 4;
+      margin-top: -64px;
+      display: grid; grid-template-columns: 1.22fr 1fr 1.12fr;
+      background: var(--paper);
+      border: 1px solid rgba(16, 36, 44, 0.08);
+      border-radius: 26px;
+      box-shadow: 0 30px 60px -30px rgba(7, 29, 37, 0.42), 0 2px 4px rgba(7, 29, 37, 0.04);
+      overflow: hidden;
+    }
+    .qr-item { position: relative; display: flex; align-items: flex-start; gap: 13px; min-width: 0; padding: 21px 22px; }
+    .qr-item + .qr-item::before { content: ""; position: absolute; left: 0; top: 21px; bottom: 21px; width: 1px; background: var(--line); }
+    .qr-icon { width: 43px; height: 43px; flex: none; display: grid; place-items: center; border-radius: 14px; background: var(--teal-soft); color: var(--teal); }
+    .qr-icon.sun { background: #fdf2da; color: #9c5f05; }
+    .qr-icon.coral { background: #fcebe4; color: #b6502b; }
+    .qr-icon .icon { width: 21px; height: 21px; stroke-width: 1.9; }
+    .qr-content { flex: 1; min-width: 0; }
+    .qr-label { margin: 2px 0 6px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+    .qr-value-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .qr-value { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 1.75vw, 1.52rem); line-height: 1.12; letter-spacing: -0.022em; color: var(--ink); }
+    .qr-of { font-family: var(--font-sans); font-size: 0.62em; font-weight: 800; color: var(--muted); letter-spacing: 0; }
+    .qr-value-row .risk-pill { padding: 4px 7px; font-size: 9.5px; }
+    .qr-sub { margin: 7px 0 0; font-size: 11.5px; line-height: 1.5; font-weight: 500; color: var(--muted); }
+    .qr-sub strong { color: var(--ink); font-weight: 800; }
+    .qr-segments { display: flex; gap: 4px; margin-top: 9px; }
+    .qr-seg { flex: 1; height: 7px; border-radius: 999px; background: #e6e1d5; }
+    .qr-seg.risk-green { background: var(--green-solid); }
+    .qr-seg.risk-orange { background: var(--orange-solid); }
+    .qr-seg.risk-red { background: var(--red-solid); }
+    .qr-seg.muted { background: #d8d3c7; }
+
+    /* ============================== WORKSPACE ============================== */
+    main { position: relative; z-index: 3; padding-bottom: 68px; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; margin-top: 36px; }
+    .forecast-area { min-width: 0; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap; margin-bottom: 17px; }
+    .section-head h2 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.85rem, 2.9vw, 2.42rem); line-height: 1.05; letter-spacing: -0.027em; }
+    .section-head .eyebrow { margin-bottom: 6px; }
+    .section-sub { margin: 7px 0 0; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .legend-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 253, 248, 0.72); font-size: 10px; font-weight: 800; line-height: 1.1; color: #304c54; white-space: nowrap; }
+    .legend-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; }
+    .legend-dot.green { background: var(--green-solid); }
+    .legend-dot.orange { background: var(--orange-solid); }
+    .legend-dot.red { background: var(--red-solid); }
+
+    .forecast-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+    @media (min-width: 740px) { .forecast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .inline-alert { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 14px; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--orange-line); background: var(--orange-bg); color: var(--orange-ink); font-size: 11.5px; line-height: 1.5; }
+    .inline-alert .icon { width: 16px; height: 16px; margin-top: 2px; stroke-width: 2; }
+    .inline-alert p { margin: 0; }
+    .inline-alert strong { font-weight: 800; }
+
+    .day-card {
+      --risk-ink: var(--green-ink); --risk-bg: var(--green-bg); --risk-line: var(--green-line); --risk-solid: var(--green-solid);
+      min-width: 0;
+      background: var(--paper);
+      border: 1px solid rgba(16, 36, 44, 0.09);
+      border-top: 4px solid var(--risk-solid);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      scroll-margin-top: 18px;
+    }
+    .day-card.risk-green  { --risk-ink: var(--green-ink);  --risk-bg: var(--green-bg);  --risk-line: var(--green-line);  --risk-solid: var(--green-solid); }
+    .day-card.risk-orange { --risk-ink: var(--orange-ink); --risk-bg: var(--orange-bg); --risk-line: var(--orange-line); --risk-solid: var(--orange-solid); }
+    .day-card.risk-red    { --risk-ink: var(--red-ink);    --risk-bg: var(--red-bg);    --risk-line: var(--red-line);    --risk-solid: var(--red-solid); }
+    .day-card.is-today { box-shadow: 0 0 0 2px rgba(14, 116, 114, 0.18), var(--shadow-card); }
+    .day-head { display: flex; align-items: center; gap: 11px; padding: 15px 16px 12px; }
+    .date-box { width: 50px; height: 52px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 15px; background: #f1ede2; line-height: 1; }
+    .date-box strong { font-family: var(--font-display); font-size: 25px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    .date-box span { margin-top: 3px; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .is-today .date-box { background: var(--teal); }
+    .is-today .date-box strong { color: #fff; }
+    .is-today .date-box span { color: rgba(255, 255, 255, 0.84); }
+    .day-head-main { flex: 1; min-width: 0; }
+    .day-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .day-name { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.2; letter-spacing: -0.012em; color: var(--ink); }
+    .today-chip { padding: 3px 6px; border-radius: 999px; background: #e3f1ef; color: #0b6461; font-size: 8.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.15; white-space: nowrap; }
+    .weather-line { display: flex; align-items: center; gap: 5px; margin-top: 5px; font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wx-chip { width: 24px; height: 24px; flex: none; display: inline-grid; place-items: center; border-radius: 8px; }
+    .wx-chip .icon { width: 15px; height: 15px; stroke-width: 1.9; }
+    .wx-sun { background: #fdf1d6; color: #a46205; }
+    .wx-partly { background: #fcefdc; color: #8b5a17; }
+    .wx-cloud { background: #edf1f0; color: #4c636b; }
+    .wx-rain { background: #e4f0f6; color: #1d6885; }
+    .wx-snow { background: #edf3fb; color: #3d6b9a; }
+    .wx-storm { background: #ece8f7; color: #5a3f93; }
+    .wx-fog { background: #eef0ec; color: #566b6e; }
+    .day-risk { flex: none; align-self: flex-start; }
+
+    .risk-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px; border: 1px solid var(--risk-line); background: var(--risk-bg); color: var(--risk-ink); font-size: 10px; font-weight: 800; letter-spacing: 0.015em; line-height: 1; white-space: nowrap; }
+    .risk-pill .icon { width: 12px; height: 12px; stroke-width: 2.3; }
+
+    .slot-tabs { display: flex; gap: 4px; margin: 0 16px 12px; padding: 4px; border-radius: 14px; background: #f1ede3; }
+    .slot-tab { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px; padding: 8px 7px; border: 0; border-radius: 10px; background: transparent; color: #53686e; font-size: 10.5px; font-weight: 700; line-height: 1.15; transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease; }
+    .slot-tab:hover { color: var(--ink); }
+    .slot-tab[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 2px 7px rgba(8, 34, 45, 0.12); }
+    .slot-tab .tab-period { font-weight: 800; }
+    .slot-tab .tab-time { font-weight: 600; color: var(--muted); }
+    .slot-tab[aria-selected="true"] .tab-time { color: #38545b; }
+    .slot-tab .tab-risk { display: inline-flex; align-items: center; gap: 4px; color: var(--risk-ink); font-weight: 800; }
+    .slot-tab .dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--risk-solid); }
+    .slot-tab .tab-live { padding: 2px 5px; border-radius: 999px; background: var(--teal); color: #fff; font-size: 8px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    .slot-panel {
+      --risk-ink: var(--green-ink); --risk-bg: var(--green-bg); --risk-line: var(--green-line); --risk-solid: var(--green-solid);
+      padding: 0 16px 16px;
+    }
+    .slot-panel.risk-green  { --risk-ink: var(--green-ink);  --risk-bg: var(--green-bg);  --risk-line: var(--green-line);  --risk-solid: var(--green-solid); }
+    .slot-panel.risk-orange { --risk-ink: var(--orange-ink); --risk-bg: var(--orange-bg); --risk-line: var(--orange-line); --risk-solid: var(--orange-solid); }
+    .slot-panel.risk-red    { --risk-ink: var(--red-ink);    --risk-bg: var(--red-bg);    --risk-line: var(--red-line);    --risk-solid: var(--red-solid); }
+    .slot-panel[hidden] { display: none; }
+    .slot-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .slot-headline { min-width: 0; }
+    .slot-kicker { margin: 0; font-size: 9px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; line-height: 1.4; color: var(--muted); }
+    .slot-window { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; margin-top: 2px; font-family: var(--font-display); font-weight: 600; font-size: 27px; line-height: 1.08; letter-spacing: -0.025em; color: var(--ink); }
+    .slot-window .arrow { position: relative; top: -2px; font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: #8a9da2; }
+    .state-chip { align-self: center; padding: 3px 7px; border-radius: 999px; background: var(--teal); color: #fff; font-family: var(--font-sans); font-size: 8px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.25; white-space: nowrap; }
+    .state-chip.muted { background: #e9e4d8; color: #52656a; }
+    .risk-badge { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 8px 10px; border-radius: 12px; background: var(--risk-solid); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; white-space: nowrap; box-shadow: 0 9px 16px -10px rgba(8, 34, 45, 0.55); }
+    .risk-badge .icon { width: 15px; height: 15px; stroke-width: 2.3; }
+    .verdict { margin: 11px 0 0; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--risk-line); background: var(--risk-bg); color: var(--risk-ink); font-size: 11.5px; font-weight: 700; line-height: 1.48; }
+
+    .slot-panel.is-past .slot-body { opacity: 0.62; }
+    .slot-panel.is-past .verdict { opacity: 0.82; }
+
+    .conditions { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 13px; }
+    .compass-wrap { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+    .compass-svg { display: block; width: 118px; height: 118px; filter: drop-shadow(0 9px 12px rgba(7, 31, 40, 0.2)); }
+    .compass-caption { font-size: 8.5px; font-weight: 700; line-height: 1.25; letter-spacing: 0.02em; color: var(--muted); text-align: center; }
+    .wind-box { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .metric-label { display: inline-flex; align-items: center; gap: 5px; font-size: 9px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; line-height: 1.3; color: var(--muted); }
+    .metric-label .icon { width: 13px; height: 13px; color: #3d666e; stroke-width: 2; }
+    .wind-speeds { display: flex; align-items: baseline; gap: 5px; margin-top: 1px; line-height: 1; }
+    .wind-speeds strong { font-family: var(--font-display); font-weight: 600; font-size: 36px; line-height: 0.95; letter-spacing: -0.035em; color: var(--ink); }
+    .wind-speeds span { font-size: 11px; font-weight: 800; letter-spacing: 0.02em; color: var(--muted); }
+    .wind-sub { margin: 3px 0 0; font-size: 10.5px; font-weight: 600; line-height: 1.4; color: var(--muted); }
+    .wind-gust-line strong { color: var(--ink); font-weight: 800; }
+    .wetsuit { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(14, 116, 114, 0.10); background: #eef4f2; color: #2d5057; font-size: 10.5px; font-weight: 600; line-height: 1.42; }
+    .wetsuit > .icon { width: 17px; height: 17px; color: var(--teal); stroke-width: 1.9; }
+    .wetsuit-text { min-width: 0; }
+    .wetsuit-text strong { font-weight: 800; color: #123e45; }
+    .wetsuit .water { flex: none; margin-left: auto; padding-left: 4px; font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #56747a; white-space: nowrap; }
+
+    /* ---------- Repères du créneau : pleine mer, coefficient, rafales max ---------- */
+    .keyfacts {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 12px; border-radius: 16px; overflow: hidden;
+      background: linear-gradient(135deg, #0a2833 0%, #0d3541 55%, #124852 100%);
+      color: #f9f4e8;
+      box-shadow: 0 14px 24px -18px rgba(6, 28, 38, 0.6);
+    }
+    .keyfact { min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 10px 10px 11px; }
+    .keyfact + .keyfact { border-left: 1px solid rgba(255, 255, 255, 0.12); }
+    .kf-label { display: inline-flex; align-items: center; gap: 4px; font-size: 8px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.3; color: rgba(248, 240, 225, 0.72); white-space: nowrap; }
+    .kf-label .icon { width: 11px; height: 11px; flex: none; color: var(--gold); stroke-width: 2.2; }
+    .kf-value { font-family: var(--font-display); font-weight: 600; font-size: 27px; line-height: 1.06; letter-spacing: -0.025em; color: #fff9ec; white-space: nowrap; }
+    .kf-value small { font-family: var(--font-sans); font-size: 9px; font-weight: 800; letter-spacing: 0.03em; color: rgba(248, 240, 225, 0.72); }
+    .kf-sub { font-size: 9px; font-weight: 600; line-height: 1.35; color: rgba(248, 240, 225, 0.66); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ---------- Notes par critère ---------- */
+    .criteria { margin-top: 12px; }
+    .criteria-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 3px 8px; margin: 0 2px 7px; }
+    .criteria-title { display: inline-flex; align-items: center; gap: 5px; font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.3; color: var(--ink); }
+    .criteria-title .icon { width: 12px; height: 12px; color: var(--teal); stroke-width: 2.2; }
+    .criteria-hint { font-size: 9px; font-weight: 600; line-height: 1.3; color: var(--muted); }
+    .criteria-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .criterion { min-width: 0; padding: 8px 9px 9px; border-radius: 13px; border: 1px solid var(--line); border-left: 3px solid var(--risk-solid); background: #f6f2e9; }
+    .crit-label { display: inline-flex; align-items: center; gap: 4px; font-size: 8.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.3; color: var(--muted); white-space: nowrap; }
+    .crit-label .icon { width: 12px; height: 12px; flex: none; color: #3d666e; stroke-width: 2; }
+    .crit-main { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; margin-top: 2px; }
+    .crit-value { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); white-space: nowrap; }
+    .crit-value small { font-size: 10px; font-weight: 700; letter-spacing: 0; color: var(--muted); }
+    .criterion .risk-pill { flex: none; padding: 4px 6px; gap: 4px; font-size: 8.5px; }
+    .criterion .risk-pill .icon { width: 10px; height: 10px; }
+    .crit-sub { margin-top: 3px; font-size: 9px; font-weight: 600; line-height: 1.35; color: var(--muted); }
+
+    /* ---------- Détail horaire de la fenêtre ---------- */
+    .hourly { margin-top: 10px; border-radius: 14px; border: 1px solid rgba(16, 36, 44, 0.08); background: #fbf8f1; overflow: hidden; }
+    .hourly-summary { display: flex; align-items: center; gap: 6px; padding: 9px 10px; cursor: pointer; list-style: none; user-select: none; }
+    .hourly-summary::-webkit-details-marker { display: none; }
+    .hourly-title { display: inline-flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.3; color: var(--ink); }
+    .hourly-title .icon { width: 13px; height: 13px; color: var(--teal); stroke-width: 2; }
+    .hourly-count { margin-left: auto; padding: 3px 6px; border-radius: 999px; background: #ece7db; color: #4c646b; font-size: 8.5px; font-weight: 800; line-height: 1.3; white-space: nowrap; }
+    .hourly-summary .chevron { width: 15px; height: 15px; flex: none; color: var(--muted); stroke-width: 2.2; transition: transform 0.2s ease; }
+    .hourly[open] .hourly-summary .chevron { transform: rotate(180deg); }
+    .hourly-body { padding: 0 10px 9px; border-top: 1px solid rgba(16, 36, 44, 0.07); }
+    .hourly-note { margin: 8px 0 5px; font-size: 9px; line-height: 1.5; font-weight: 500; color: var(--muted); }
+    .hourly-list { display: flex; flex-direction: column; }
+    .hour-row { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-top: 1px solid rgba(16, 36, 44, 0.07); }
+    .hour-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .hour-time { font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; color: var(--ink); white-space: nowrap; }
+    .hour-data { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; min-width: 0; }
+    .hour-item { font-size: 10px; font-weight: 600; line-height: 1.45; color: #304b53; white-space: nowrap; }
+    .hour-item strong { font-weight: 800; color: var(--ink); }
+    .hour-label { margin-right: 3px; font-size: 8px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .hour-item.hour-gust strong { color: #8a4a06; }
+    .hour-row.hour-peak .hour-gust strong { padding: 1px 4px; border-radius: 5px; background: #fbe7c5; }
+    .hour-dir { font-size: 9.5px; font-weight: 700; line-height: 1.35; color: var(--muted); text-align: right; white-space: nowrap; }
+
+    /* ---------- Réglage de l'orientation de la côte ---------- */
+    .orient-control { margin: 0 0 14px; padding: 10px 12px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255, 253, 248, 0.8); box-shadow: 0 12px 28px -26px rgba(8, 34, 45, 0.35); }
+    .oc-main { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+    .oc-title { display: inline-flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.3; color: var(--ink); }
+    .oc-title .icon { width: 14px; height: 14px; flex: none; color: var(--teal); stroke-width: 2; }
+    .oc-title em { font-style: normal; font-weight: 700; letter-spacing: 0.03em; text-transform: none; color: var(--muted); }
+    .oc-slider-wrap { flex: 1; min-width: 150px; display: flex; align-items: center; gap: 9px; }
+    .oc-slider { flex: 1; min-width: 90px; height: 24px; margin: 0; accent-color: var(--teal); cursor: pointer; }
+    .oc-value { min-width: 68px; text-align: right; font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+    .oc-reset { padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--paper); color: #38545b; font-size: 9px; font-weight: 800; line-height: 1.2; white-space: nowrap; transition: background 0.18s ease, opacity 0.18s ease; }
+    .oc-reset:hover:not(:disabled) { background: #f3eee3; }
+    .oc-reset:disabled { opacity: 0.42; cursor: default; }
+    .oc-note { margin: 5px 0 0; font-size: 10px; font-weight: 500; line-height: 1.45; color: var(--muted); }
+    .oc-note span { color: #75888d; }
+
+    /* ---------- Recommandation du spot par créneau ---------- */
+    .reco { margin-top: 10px; padding: 9px; border-radius: 15px; border: 1px solid rgba(16, 36, 44, 0.08); background: #fbf8f1; }
+    .reco-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; padding: 1px 2px 7px; }
+    .reco-kicker { display: inline-flex; align-items: center; gap: 5px; font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.3; color: var(--ink); }
+    .reco-kicker .icon { width: 12px; height: 12px; color: #a96808; stroke: none; }
+    .reco-hint { font-size: 9px; font-weight: 600; line-height: 1.3; color: var(--muted); }
+    .reco-list { display: flex; flex-direction: column; gap: 5px; }
+    .reco-row {
+      display: flex; align-items: center; gap: 8px; width: 100%;
+      padding: 6px 8px; border-radius: 10px; border: 1px solid transparent;
+      background: #f3eee3; color: var(--ink); text-align: left; font: inherit;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    button.reco-row { cursor: pointer; }
+    button.reco-row:hover { background: #fffdf8; border-color: rgba(16, 36, 44, 0.16); }
+    .reco-row.is-best { background: #fff8e8; border-color: #e7c98c; }
+    button.reco-row.is-best:hover { background: #fff4d8; border-color: #d9b061; }
+    .reco-row.is-current { box-shadow: inset 3px 0 0 var(--teal); }
+    .reco-row.is-unavailable { opacity: 0.72; }
+    .reco-rank { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #e8e2d5; color: #56696f; font-size: 9.5px; font-weight: 800; line-height: 1; }
+    .reco-row.is-best .reco-rank { background: var(--gold); color: #4f3204; box-shadow: 0 4px 8px -5px rgba(120, 75, 0, 0.6); }
+    .reco-rank .icon { width: 12px; height: 12px; stroke: none; color: #4f3204; }
+    .reco-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .reco-name { font-size: 11.5px; font-weight: 800; line-height: 1.22; letter-spacing: -0.005em; color: var(--ink); }
+    .reco-meta { font-size: 9px; font-weight: 600; line-height: 1.35; color: var(--muted); }
+    .reco-row .risk-pill { flex: none; padding: 4px 6px; gap: 4px; font-size: 9px; }
+    .reco-row .risk-pill .icon { width: 10px; height: 10px; }
+
+    /* ============================== STATES ============================== */
+    .state-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 28px 24px; border-radius: 22px; border: 1px solid rgba(16, 36, 44, 0.09); background: var(--paper); box-shadow: var(--shadow-card); }
+    .state-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: #fbe6e3; color: var(--red-ink); }
+    .state-icon .icon { width: 24px; height: 24px; stroke-width: 1.9; }
+    .state-card h3 { margin: 4px 0 0; font-family: var(--font-display); font-size: 25px; font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; }
+    .state-card p { margin: 0; max-width: 60ch; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+    .state-card .state-detail { padding: 8px 10px; border-radius: 10px; background: #f6f2e9; color: #3e575e; font-size: 11px; font-weight: 600; }
+    .primary-btn { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; padding: 10px 15px; border: 0; border-radius: 999px; background: var(--ocean-900); color: #fff9ec; font-size: 12px; font-weight: 800; box-shadow: 0 10px 18px -10px rgba(8, 34, 45, 0.55); transition: background 0.18s ease, transform 0.18s ease; }
+    .primary-btn:hover { background: var(--ocean-700); transform: translateY(-1px); }
+    .primary-btn .icon { width: 15px; height: 15px; stroke-width: 2.1; }
+
+    .skeleton { position: relative; display: block; overflow: hidden; background: #e9e4d8; border-radius: 7px; }
+    .skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.62), transparent); animation: shimmer 1.5s infinite; }
+    .sk-circle { width: 43px; height: 43px; flex: none; border-radius: 14px; }
+    .sk-line { height: 10px; margin: 0 0 8px; }
+    .sk-line.lg { height: 19px; margin-bottom: 10px; }
+    .sk-line.xl { height: 28px; }
+    .sk-line.w40 { width: 40%; } .sk-line.w45 { width: 45%; } .sk-line.w50 { width: 50%; } .sk-line.w55 { width: 55%; } .sk-line.w60 { width: 60%; } .sk-line.w70 { width: 70%; } .sk-line.w80 { width: 80%; } .sk-line.w85 { width: 85%; }
+    .sk-col { flex: 1; min-width: 0; }
+    .sk-col.grow { flex: 1; }
+    .sk-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .sk-row.between { justify-content: space-between; }
+    .sk-square { width: 50px; height: 52px; flex: none; border-radius: 15px; background: #e9e4d8; }
+    .sk-pill { width: 64px; height: 22px; flex: none; border-radius: 999px; background: #e9e4d8; }
+    .sk-pill.tall { width: 72px; height: 30px; border-radius: 11px; }
+    .sk-pill.wide { width: 110px; height: 26px; margin-top: 2px; }
+    .sk-bar { display: block; width: 100%; height: 36px; margin-bottom: 12px; border-radius: 13px; background: #e9e4d8; }
+    .sk-compass { width: 118px; height: 118px; flex: none; border-radius: 50%; background: #e9e4d8; }
+    .sk-tile { flex: 1; height: 64px; border-radius: 14px; background: #e9e4d8; }
+    .sk-card { min-height: 390px; padding: 17px 16px; border-radius: 22px; border: 1px solid rgba(16, 36, 44, 0.08); background: var(--paper); box-shadow: var(--shadow-card); }
+
+    /* ============================== SIDEBAR ============================== */
+    .sidebar { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .tips-card, .method-card { border-radius: 24px; border: 1px solid rgba(16, 36, 44, 0.09); background: var(--paper); box-shadow: 0 18px 38px -30px rgba(8, 34, 45, 0.32); }
+    .tips-card { overflow: hidden; }
+    .tips-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 19px 19px 15px; cursor: pointer; list-style: none; user-select: none; }
+    .tips-summary::-webkit-details-marker { display: none; }
+    .tips-summary h2 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 25px; line-height: 1.05; letter-spacing: -0.025em; }
+    .tips-summary .eyebrow { margin-bottom: 5px; }
+    .summary-side { flex: none; display: inline-flex; align-items: center; gap: 6px; }
+    .tips-count { padding: 5px 8px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); font-size: 9px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; }
+    .tips-summary .chevron { width: 17px; height: 17px; color: var(--muted); stroke-width: 2.2; transition: transform 0.2s ease; }
+    .tips-card[open] .tips-summary .chevron { transform: rotate(180deg); }
+    .tips-body { padding: 0 19px 19px; }
+    .tips-intro { margin: 0 0 14px; font-size: 12px; line-height: 1.62; color: var(--muted); font-weight: 500; }
+    .tips-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .tips-list li { display: flex; align-items: flex-start; gap: 10px; }
+    .tip-icon { width: 33px; height: 33px; flex: none; display: grid; place-items: center; border-radius: 11px; background: #eaf3f1; color: var(--teal); border: 1px solid rgba(14, 116, 114, 0.10); }
+    .tip-icon .icon { width: 17px; height: 17px; stroke-width: 1.9; }
+    .tips-list li:nth-child(2) .tip-icon { background: #fdf1df; color: #9f5708; border-color: #f2dcba; }
+    .tips-list li:nth-child(3) .tip-icon { background: #fcebe4; color: #b24e2a; border-color: #f5d5c8; }
+    .tips-list li:nth-child(4) .tip-icon { background: #e9f0f7; color: #28628a; border-color: #d2e0ed; }
+    .tips-list li:nth-child(5) .tip-icon { background: #f2efe8; color: #5e5a50; border-color: #e3ded3; }
+    .tips-list h3 { margin: 0 0 2px; font-size: 12px; font-weight: 800; line-height: 1.3; letter-spacing: -0.005em; color: var(--ink); }
+    .tips-list p { margin: 0; font-size: 11px; line-height: 1.52; font-weight: 500; color: var(--muted); }
+    .tips-alert { display: flex; align-items: flex-start; gap: 8px; margin-top: 15px; padding: 10px 11px; border-radius: 13px; background: var(--ocean-900); color: #f9f4e8; font-size: 10.5px; line-height: 1.52; }
+    .tips-alert .icon { width: 15px; height: 15px; margin-top: 2px; color: var(--gold); stroke-width: 2; }
+    .tips-alert p { margin: 0; }
+    .tips-alert strong { color: #fff; font-weight: 800; }
+
+    .method-card { padding: 19px; }
+    .method-card h2 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 600; font-size: 23px; line-height: 1.08; letter-spacing: -0.025em; }
+    .method-lead { margin: 0 0 12px; font-size: 11.5px; line-height: 1.6; color: var(--muted); font-weight: 500; }
+    .method-lead strong { color: var(--ink); font-weight: 800; }
+    .rule { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 9px; align-items: start; padding: 9px 0; border-top: 1px solid var(--line); }
+    .rule-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 9px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.6; color: var(--ink); white-space: nowrap; }
+    .rule-tag .icon { width: 13px; height: 13px; color: var(--teal); stroke-width: 2; }
+    .rule p { margin: 0; font-size: 11px; line-height: 1.55; color: var(--muted); font-weight: 500; }
+    .rule strong { color: var(--ink); font-weight: 800; }
+    .rw-green { color: var(--green-ink); font-weight: 800; }
+    .rw-orange { color: var(--orange-ink); font-weight: 800; }
+    .rw-red { color: var(--red-ink); font-weight: 800; }
+    .method-note { margin: 10px 0 0; padding-top: 11px; border-top: 1px dashed rgba(16, 36, 44, 0.16); font-size: 10.5px; line-height: 1.58; color: var(--muted); font-weight: 500; }
+
+    /* ============================== FOOTER ============================== */
+    .site-footer { background: #061a23; color: rgba(246, 241, 229, 0.7); padding: 34px 0 38px; font-size: 11.5px; line-height: 1.65; }
+    .footer-grid { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.65fr); gap: 38px; align-items: start; }
+    .site-footer .brand-name { color: #fff9ec; }
+    .site-footer .brand-sub { color: rgba(246, 241, 229, 0.48); }
+    .footer-brand p { margin: 14px 0 0; max-width: 36ch; color: rgba(246, 241, 229, 0.6); font-size: 11.5px; }
+    .footer-meta p { margin: 0 0 9px; }
+    .footer-meta strong { color: #fff9ec; font-weight: 800; }
+    .footer-meta a { color: var(--gold); text-decoration-color: rgba(244, 193, 109, 0.45); text-underline-offset: 2px; }
+    .footer-meta a:hover { text-decoration-color: var(--gold); }
+    .footer-copy { margin-top: 14px !important; color: rgba(246, 241, 229, 0.42); font-size: 10.5px; }
+
+    /* ============================== RESPONSIVE ============================== */
+    @media (max-width: 1120px) {
+      .hero-grid { gap: 30px; }
+      .spot-panel { padding: 14px; }
+      .spot-name { font-size: 21px; }
+    }
+    @media (max-width: 1140px) {
+      .workspace { display: flex; flex-direction: column; align-items: stretch; gap: 20px; margin-top: 30px; }
+      .sidebar { display: contents; }
+      .tips-card { order: 1; }
+      .forecast-area { order: 2; }
+      .method-card { order: 3; }
+      .tips-body { padding-bottom: 17px; }
+      .method-card { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); column-gap: 26px; align-items: start; padding: 21px; }
+      .method-card > .eyebrow, .method-card > h2, .method-card > .method-lead, .method-card > .method-note { grid-column: 1; }
+      .method-card > .rule { grid-column: 2; }
+      .method-card > .rule:nth-of-type(1) { border-top: 0; padding-top: 0; }
+      .method-card > .method-note { margin-top: 0; }
+    }
+    @media (max-width: 925px) {
+      .hero { padding-bottom: 108px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 26px; padding-top: 40px; align-items: start; }
+      .hero-copy h1 { font-size: clamp(2.6rem, 7.4vw, 4.2rem); }
+      .hero-lead { max-width: 60ch; }
+      .spot-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spot-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .spot-panel { max-width: none; }
+      .spot-name { font-size: 22px; }
+      .hero-art { opacity: 0.08; }
+    }
+    @media (max-width: 820px) {
+      .quick-read { grid-template-columns: 1fr; margin-top: -50px; }
+      .qr-item { padding: 16px 18px; align-items: center; }
+      .qr-item + .qr-item::before { left: 18px; right: 18px; top: 0; bottom: auto; width: auto; height: 1px; }
+      .qr-icon { width: 38px; height: 38px; border-radius: 12px; }
+      .qr-icon .icon { width: 19px; height: 19px; }
+      .qr-label { margin-bottom: 5px; }
+      .qr-value { font-size: 1.42rem; }
+      .qr-sub { margin-top: 5px; font-size: 11px; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 28px, var(--container)); }
+      .hero { padding: 16px 0 102px; }
+      .topbar { flex-wrap: wrap; row-gap: 10px; }
+      .topbar-actions { width: 100%; justify-content: space-between; }
+      .live-pill { padding: 7px 10px; font-size: 10.5px; }
+      .refresh-btn { padding: 8px 12px; font-size: 11px; }
+      .hero-grid { padding-top: 30px; gap: 22px; }
+      .hero-lead { margin-top: 16px; font-size: 14px; line-height: 1.62; }
+      .hero-tags { margin-top: 17px; gap: 6px; }
+      .hero-tag { padding: 6px 9px; font-size: 10px; }
+      .spot-panel { border-radius: 22px; }
+      .method-card { display: block; padding: 19px; }
+      .method-card > .rule:nth-of-type(1) { border-top: 1px solid var(--line); padding-top: 9px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 18px; }
+      .footer-brand p { max-width: 48ch; }
+    }
+    @media (max-width: 560px) {
+      .reco-hint { display: none; }
+      .spot-picker { grid-template-columns: 1fr; }
+      .spot-card { padding: 12px 12px 12px 11px; }
+      .spot-name { font-size: 22px; }
+      .spot-panel-head { padding-bottom: 9px; }
+      .section-head { margin-bottom: 14px; }
+      .legend { gap: 5px; }
+      .legend-chip { padding: 5px 8px; font-size: 9.5px; }
+      .day-head { padding: 13px 14px 11px; gap: 10px; }
+      .slot-tabs { margin: 0 14px 11px; }
+      .slot-panel { padding: 0 14px 14px; }
+      .slot-window { font-size: 25px; }
+      .risk-badge { padding: 7px 9px; font-size: 11px; border-radius: 11px; }
+      .conditions { grid-template-columns: 108px minmax(0, 1fr); gap: 11px; }
+      .compass-svg { width: 108px; height: 108px; }
+      .wind-speeds strong { font-size: 33px; }
+      .state-card { padding: 22px 18px; }
+    }
+    @media (max-width: 380px) {
+      .container { width: min(100% - 22px, var(--container)); }
+      .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
+      .brand-name { font-size: 19px; }
+      .forecast-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+      .day-head { padding: 12px 12px 10px; gap: 8px; }
+      .date-box { width: 44px; height: 48px; border-radius: 13px; }
+      .date-box strong { font-size: 22px; }
+      .day-name { font-size: 13px; }
+      .weather-line { font-size: 10px; }
+      .risk-pill { font-size: 9px; padding: 4px 6px; }
+      .slot-tabs { margin: 0 12px 10px; }
+      .slot-tab { font-size: 9.5px; padding: 7px 4px; gap: 4px; }
+      .slot-panel { padding: 0 12px 12px; }
+      .slot-window { font-size: 23px; }
+      .conditions { grid-template-columns: 96px minmax(0, 1fr); gap: 9px; }
+      .compass-svg { width: 96px; height: 96px; }
+      .compass-caption { font-size: 7.5px; }
+      .wind-speeds strong { font-size: 29px; }
+      .wind-sub { font-size: 9.5px; }
+      .keyfact { padding: 9px 7px 10px; }
+      .kf-label { gap: 3px; font-size: 7.5px; letter-spacing: 0.05em; }
+      .kf-label .icon { width: 10px; height: 10px; }
+      .kf-value { font-size: 24px; }
+      .kf-sub { font-size: 8px; }
+      .criteria-hint { display: none; }
+      .criterion { padding: 7px 7px 8px; border-radius: 12px; }
+      .crit-label { font-size: 8px; }
+      .crit-value { font-size: 14px; }
+      .criterion .risk-pill { padding: 3px 5px; font-size: 8px; }
+      .crit-sub { font-size: 8.5px; }
+      .hour-row { gap: 3px; padding: 7px 0; }
+      .hour-dir { font-size: 8.5px; }
+      .hour-item { font-size: 9.5px; }
+      .hour-data { gap: 2px 8px; }
+      .wetsuit { padding: 8px; font-size: 9.5px; gap: 6px; }
+      .wetsuit .water { font-size: 8px; }
+      .oc-title { font-size: 9px; }
+      .oc-value { font-size: 17px; min-width: 60px; }
+    }
+    @media (max-width: 350px) {
+      .hero-copy h1 { font-size: clamp(2.05rem, 10.5vw, 2.6rem); }
+    }
+    @media (max-width: 330px) {
+      .conditions { grid-template-columns: 1fr; justify-items: center; }
+      .wind-box { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Icônes SVG intégrées -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95L12 2.6Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-xcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></symbol>
+    <symbol id="i-tide" viewBox="0 0 24 24"><path d="M3 19c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M12 16V4M8 8l4-4 4 4"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0Z"/><path d="M12 9v7"/></symbol>
+    <symbol id="i-wetsuit" viewBox="0 0 24 24"><path d="M9 3h6l4 2.5-2.2 5.2-1.8-.9V21H9V9.8l-1.8.9L5 5.5 9 3Z"/><path d="M9 3a3 3 0 0 0 6 0"/><path d="M12 6v15"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><path d="M12 2c4 3 4 17 0 20-4-3-4-17 0-20Z"/><path d="M12 7v10"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 5.7A6.5 6.5 0 0 1 19 10.5a4.5 4.5 0 0 1 1.2 8.6"/><path d="M16.5 19H7a4.5 4.5 0 0 1-2.6-8.2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-partly" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M8 2v1.5M2 8h1.5M3.8 3.8l1 1M12.2 3.8l-1 1"/><path d="M17.5 20H8.5a4 4 0 0 1-.5-7.97 5.5 5.5 0 0 1 10.55.97A3.6 3.6 0 0 1 17.5 20Z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H7a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.55 1.04A4 4 0 0 1 17.5 19Z"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M17.5 15.5H7a4.2 4.2 0 0 1-.6-8.36 5.6 5.6 0 0 1 10.8.96 3.8 3.8 0 0 1 .3 7.4Z"/><path d="M8 18.5 7 21M12.5 18.5l-1 2.5M17 18.5l-1 2.5"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M17.5 15.5H7a4.2 4.2 0 0 1-.6-8.36 5.6 5.6 0 0 1 10.8.96 3.8 3.8 0 0 1 .3 7.4Z"/><path d="M8 19h.01M12 20.5h.01M16 19h.01M12 18h.01"/></symbol>
+    <symbol id="i-storm" viewBox="0 0 24 24"><path d="M17.5 15H7a4.2 4.2 0 0 1-.6-8.36 5.6 5.6 0 0 1 10.8.96 3.8 3.8 0 0 1 .3 7.4Z"/><path d="m12.5 16.5-2 3.5h3l-2 3.5"/></symbol>
+    <symbol id="i-fog" viewBox="0 0 24 24"><path d="M4 9h10a3.5 3.5 0 1 0-3.3-4.65"/><path d="M4 13h16M6 17h13M9 21h9"/></symbol>
+  </svg>
+
+  <header class="hero" id="top">
+    <svg class="hero-art" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="410" cy="170" r="240"/><circle cx="410" cy="170" r="188"/><circle cx="410" cy="170" r="136"/>
+        <path d="M410 -70v480M170 170h480"/>
+        <path d="M410 32 458 122 548 170 458 218 410 308 362 218 272 170 362 122Z"/>
+        <path d="M410 32v276M272 170h276"/>
+        <path d="M-30 470c80-42 150-42 230 0s150 42 230 0 150-42 230 0"/>
+        <path d="M-30 510c80-42 150-42 230 0s150 42 230 0 150-42 230 0"/>
+      </g>
+    </svg>
+    <div class="container hero-inner">
+      <div class="topbar">
+        <a class="brand" href="#top" aria-label="Cap Reprise, retour en haut">
+          <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-compass"/></svg></span>
+          <span class="brand-text">
+            <span class="brand-name">Cap Reprise</span>
+            <span class="brand-sub">Planche à voile · Morbihan</span>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <div class="live-pill" id="livePill" data-state="loading" role="status" aria-live="polite">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="liveText">Connexion aux modèles…</span>
+          </div>
+          <button class="refresh-btn" id="refreshBtn" type="button" aria-label="Actualiser les prévisions">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            <span id="refreshLabel">Actualiser</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow light">Guidel · Ploemeur · Gâvres — 10 jours de fenêtres utiles</p>
+          <h1>Retrouver le large,<br><em>sans forcer.</em></h1>
+          <p class="hero-lead">Vos fenêtres de navigation autour de la pleine mer, pesées pour une reprise après une longue pause. Pour chaque créneau, l’application compare les trois spots et indique lequel privilégier, selon le vent, les vagues, la marée et la hauteur d’eau.</p>
+          <div class="hero-tags" aria-label="Ce que l'application surveille">
+            <span class="hero-tag"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Pleine mer ± 2 h</span>
+            <span class="hero-tag"><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg>Vent · vagues · marée</span>
+            <span class="hero-tag"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>3 spots comparés</span>
+            <span class="hero-tag"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Noté pour la reprise</span>
+          </div>
+        </div>
+
+        <section class="spot-panel" aria-label="Choix du spot">
+          <div class="spot-panel-head">
+            <span class="eyebrow light">Votre spot</span>
+            <span class="spot-count">3 spots suivis</span>
+          </div>
+          <div class="spot-picker" id="spotPicker" role="group" aria-label="Choisir un spot">
+            <button class="spot-card" type="button" data-spot="la-bassine" aria-pressed="true">
+              <span class="spot-index" aria-hidden="true">01</span>
+              <span class="spot-body">
+                <span class="spot-name">La Bassine</span>
+                <span class="spot-city">Guidel-Plage · 47,78° N · 3,43° O</span>
+                <span class="spot-meta"><svg class="icon" aria-hidden="true"><use href="#i-tide"/></svg>Abritée · navigable PM ± 2 h</span>
+              </span>
+              <span class="spot-side">
+                <span class="spot-state">Chargement</span>
+                <span class="spot-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </span>
+            </button>
+            <button class="spot-card" type="button" data-spot="kerguelen" aria-pressed="false">
+              <span class="spot-index" aria-hidden="true">02</span>
+              <span class="spot-body">
+                <span class="spot-name">Kerguelen</span>
+                <span class="spot-city">Ploemeur · 47,71° N · 3,42° O</span>
+                <span class="spot-meta"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>Exposée · toujours navigable</span>
+              </span>
+              <span class="spot-side">
+                <span class="spot-state">Chargement</span>
+                <span class="spot-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </span>
+            </button>
+            <button class="spot-card" type="button" data-spot="petite-mer-gavres" aria-pressed="false">
+              <span class="spot-index" aria-hidden="true">03</span>
+              <span class="spot-body">
+                <span class="spot-name">Petite Mer de Gâvres</span>
+                <span class="spot-city">Gâvres · 47,69° N · 3,32° O</span>
+                <span class="spot-meta"><svg class="icon" aria-hidden="true"><use href="#i-tide"/></svg>Lagune abritée · navigable PM ± 2 h</span>
+              </span>
+              <span class="spot-side">
+                <span class="spot-state">Chargement</span>
+                <span class="spot-check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+              </span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M0 52c170 36 300 12 470-8 210-25 330 28 530 26 190-2 275-42 440-30v60H0Z"/>
+    </svg>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="quick-read" id="quickRead" aria-label="Lecture rapide"></section>
+    </div>
+
+    <div class="container workspace">
+      <section class="forecast-area" aria-labelledby="forecastTitle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" id="forecastEyebrow">Prévisions · La Bassine, Guidel-Plage</p>
+            <h2 id="forecastTitle">Les 10 prochaines fenêtres</h2>
+            <p class="section-sub" id="forecastSubtitle">Pleine mer ± 2 h · heure de Paris</p>
+          </div>
+          <div class="legend" aria-label="Légende des niveaux de risque">
+            <span class="legend-chip"><span class="legend-dot green" aria-hidden="true"></span>Faible</span>
+            <span class="legend-chip"><span class="legend-dot orange" aria-hidden="true"></span>Modéré</span>
+            <span class="legend-chip"><span class="legend-dot red" aria-hidden="true"></span>Élevé</span>
+          </div>
+        </div>
+
+        <div class="orient-control" id="orientControl" aria-label="Réglage de l’orientation de la côte">
+          <div class="oc-main">
+            <span class="oc-title"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>Orientation de la côte <em id="ocSpot">· La Bassine</em></span>
+            <div class="oc-slider-wrap">
+              <input type="range" id="orientSlider" class="oc-slider" min="0" max="359" step="1" value="200" aria-label="Azimut du large pour le spot, en degrés (0 = nord, 90 = est)">
+              <output id="orientValue" class="oc-value" for="orientSlider">200° SSO</output>
+            </div>
+            <button type="button" id="orientReset" class="oc-reset">Réinitialiser</button>
+          </div>
+          <p class="oc-note">Ajustez l’azimut du large pour ce spot : les notes d’orientation, le verdict et le spot recommandé se recalculent. <span>0° = nord · 90° = est · 180° = sud · 270° = ouest. Réglage conservé sur cet appareil.</span></p>
+        </div>
+
+        <div id="forecastContent" aria-live="off">
+          <noscript>
+            <div class="state-card">
+              <h3>JavaScript est nécessaire</h3>
+              <p>Cette application interroge les APIs météo et marée directement depuis votre navigateur. Activez JavaScript puis rechargez la page.</p>
+            </div>
+          </noscript>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Conseils de reprise et méthode de calcul">
+        <details class="tips-card" id="tipsCard" open>
+          <summary class="tips-summary">
+            <div>
+              <p class="eyebrow">Sécurité</p>
+              <h2>Conseils de reprise</h2>
+            </div>
+            <span class="summary-side">
+              <span class="tips-count">5 réflexes</span>
+              <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </span>
+          </summary>
+          <div class="tips-body">
+            <p class="tips-intro">Après une longue pause, on revient pour le plaisir, pas pour la performance. Ces cinq réflexes ne se négocient pas, quel que soit le feu vert affiché.</p>
+            <ol class="tips-list">
+              <li>
+                <span class="tip-icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
+                <div>
+                  <h3>Échauffement obligatoire</h3>
+                  <p>Dix minutes d’articulations, de nuque, d’épaules et de gainage avant de gréer. Le corps doit être prêt avant la voile.</p>
+                </div>
+              </li>
+              <li>
+                <span class="tip-icon" aria-hidden="true"><svg class="icon"><use href="#i-board"/></svg></span>
+                <div>
+                  <h3>Matériel vérifié</h3>
+                  <p>Harnais, leash, dérive, gréement, voile : on contrôle tout, on teste les attaches et on adapte la surface à son niveau réel.</p>
+                </div>
+              </li>
+              <li>
+                <span class="tip-icon" aria-hidden="true"><svg class="icon"><use href="#i-compass"/></svg></span>
+                <div>
+                  <h3>Rester près du bord</h3>
+                  <p>Premiers bords dans la zone des 100 à 200 m, dans sa zone d’aisance. On rentre avant la fatigue, pas quand elle est installée.</p>
+                </div>
+              </li>
+              <li>
+                <span class="tip-icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+                <div>
+                  <h3>Ne jamais sortir seul</h3>
+                  <p>Un binôme au courant, visible depuis la plage, garde un œil. On convient ensemble d’un signal de retour et d’un horaire.</p>
+                </div>
+              </li>
+              <li>
+                <span class="tip-icon" aria-hidden="true"><svg class="icon"><use href="#i-flag"/></svg></span>
+                <div>
+                  <h3>Renoncer sans regret</h3>
+                  <p>Un critère rouge, une rafale au-dessus des prévisions, un doute sur le plan d’eau : on reporte. La prochaine fenêtre arrive vite.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="tips-alert">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+              <p><strong>En mer, composez le 196</strong> (CROSS) ou canal VHF 16. Prévenir un proche à terre avant chaque sortie.</p>
+            </div>
+          </div>
+        </details>
+
+        <section class="method-card" aria-labelledby="methodTitle">
+          <p class="eyebrow">Transparence</p>
+          <h2 id="methodTitle">Comment la note est calculée</h2>
+          <p class="method-lead">Pour chaque pleine mer, la fenêtre <strong>PM ± 2 h</strong> est passée au crible heure par heure. Chaque critère reçoit sa propre note ; la <strong>note globale</strong> du créneau retient la plus défavorable.</p>
+          <div class="rule">
+            <span class="rule-tag"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg>Vent</span>
+            <p><strong>Vent max</strong> : 10–20 nds <span class="rw-green">faible</span> · 8–10 ou 20–25 nds <span class="rw-orange">modéré</span> · <strong>&lt; 8 ou &gt; 25 nds</strong> <span class="rw-red">élevé</span>. <strong>Rafales max</strong> : ≤ 21 nds <span class="rw-green">faible</span> · 22–27 nds <span class="rw-orange">modéré</span> · ≥ 28 nds <span class="rw-red">élevé</span>. La note Vent retient le plus défavorable des deux.</p>
+          </div>
+          <div class="rule">
+            <span class="rule-tag"><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg>Vagues</span>
+            <p><strong>&lt; 0,8 m</strong> <span class="rw-green">faible</span> · 0,8–1,2 m <span class="rw-orange">modéré</span> · <strong>&gt; 1,2 m</strong> <span class="rw-red">élevé</span>.</p>
+          </div>
+          <div class="rule">
+            <span class="rule-tag"><svg class="icon" aria-hidden="true"><use href="#i-tide"/></svg>Coeff. marée</span>
+            <p>Coefficient <strong>&gt; 90</strong> : <span class="rw-red">élevé</span> (vive-eau, courants marqués). De 20 à 90 : <span class="rw-green">faible</span>.</p>
+          </div>
+          <div class="rule">
+            <span class="rule-tag"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>Orientation</span>
+            <p><strong>Side-shore</strong> <span class="rw-green">faible</span> · <strong>on-shore</strong> <span class="rw-orange">modéré</span> (à éviter) · <strong>off-shore ≥ 2 h</strong> dans la fenêtre <span class="rw-red">élevé</span>, sinon <span class="rw-orange">modéré</span>. Côte de référence ajustable par spot (200° par défaut pour La Bassine et la Petite Mer, 250° pour Kerguelen).</p>
+          </div>
+          <div class="rule">
+            <span class="rule-tag"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Quel spot ?</span>
+            <p>Compare les 3 spots sur le même créneau : <strong>note globale la plus basse</strong>, puis vagues les plus basses, side-onshore, vent proche de 15 nds, et enfin La Bassine / Petite Mer avant Kerguelen. La Bassine et la Petite Mer ne sont navigables que sur <strong>PM ± 2 h</strong> ; Kerguelen reste navigable à toute heure.</p>
+          </div>
+          <p class="method-note">Vent, rafales et vagues affichés sont les maxima de la fenêtre ; le coefficient est celui de la pleine mer ; la période est la période moyenne du mélange houle + mer du vent. Le détail horaire de chaque créneau permet de retrouver chaque valeur. L’orientation retenue est celle du vent le plus pénalisant (off-shore prioritaire, puis vent le plus fort). L’alerte off-shore compte les heures où le vent vient de la terre à au moins 6 nds : dès deux heures, la sortie est déconseillée.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand">
+          <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-compass"/></svg></span>
+          <span class="brand-text">
+            <span class="brand-name">Cap Reprise</span>
+            <span class="brand-sub">Planche à voile · Morbihan</span>
+          </span>
+        </span>
+        <p>Un carnet de fenêtres pour remettre les voiles au bon moment, entre Guidel-Plage, Ploemeur et Gâvres.</p>
+      </div>
+      <div class="footer-meta">
+        <p><strong>Sources.</strong> Météo, vent et vagues : <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (modèles Météo-France MFWAM / SMOC via Copernicus Marine, ECMWF, NOAA). Marées : <a href="https://coefmaree.fr/api/" target="_blank" rel="noopener noreferrer">coefmaree.fr</a> — « Données IFREMER/PREVIMER (CC-BY) · marégraphes SHOM/REFMAR ».</p>
+        <p><strong>Prudence.</strong> Prévisions météo et prédictions de marée approximatives, non adaptées à la navigation. Les orientations de côte par défaut sont simplifiées (La Bassine ≈ 200°, Kerguelen ≈ 250°, Petite Mer de Gâvres ≈ 200°) et peuvent être ajustées spot par spot dans l’application. Les vagues proviennent d’une grille côtière d’environ 8 km : pour la Petite Mer, la lagune est en réalité plus plate que cette cellule océanique. La décision de sortir reste la vôtre, prise sur place, avec l’avis des professionnels du spot.</p>
+        <p class="footer-copy">© <span id="year">2026</span> Cap Reprise · Application autonome, sans compte ni stockage de données.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ======================================================================
+       1. CONFIGURATION
+       ====================================================================== */
+    const TZ = 'Europe/Paris';
+    const DAY_COUNT = 10;
+    const FETCH_DAYS = 11;   // jours de prévision demandés (couvre les fenêtres qui débordent après J+9)
+    const TIDE_DAYS = 11;
+    const MS_HOUR = 3600000;
+
+    const SPOTS = {
+      'la-bassine': {
+        id: 'la-bassine',
+        name: 'La Bassine',
+        city: 'Guidel-Plage',
+        lat: 47.7833,
+        lon: -3.4333,
+        seaward: 200,       // azimut par défaut de la mer depuis le spot (0° = Nord, 90° = Est), ajustable dans l'interface
+        coastLabel: 'SSO',
+        orientationPrefix: 'côte',
+        tideSlug: 'guidel',
+        tideWindowOnly: true   // navigable uniquement pendant PM ± 2 h (niveau d'eau trop faible après)
+      },
+      'kerguelen': {
+        id: 'kerguelen',
+        name: 'Kerguelen',
+        city: 'Ploemeur',
+        lat: 47.7050,
+        lon: -3.4150,
+        seaward: 250,
+        coastLabel: 'OSO',
+        orientationPrefix: 'côte',
+        tideSlug: 'ploemeur',
+        tideWindowOnly: false  // toujours navigable, quel que soit le niveau d'eau
+      },
+      'petite-mer-gavres': {
+        id: 'petite-mer-gavres',
+        name: 'Petite Mer de Gâvres',
+        city: 'Gâvres',
+        lat: 47.692,
+        lon: -3.320,
+        seaward: 200,
+        coastLabel: 'SSO',
+        orientationPrefix: 'lagune abritée · réf.',
+        tideSlug: 'gavres',
+        tideWindowOnly: true   // même contrainte de hauteur d'eau que La Bassine
+      }
+    };
+    const SPOT_IDS = Object.keys(SPOTS);
+    // Ordre de préférence à risque strictement égal : spots abrités d'abord, Kerguelen en dernier recours.
+    const RECO_PREFERENCE = ['la-bassine', 'petite-mer-gavres', 'kerguelen'];
+    const ORIENT_STORAGE_KEY = 'cap-reprise-orientations-v1';
+    const TODAY_LABEL = 'Aujourd’hui';
+
+    const RISK = {
+      0: { key: 'green',  label: 'Faible', icon: 'i-check' },
+      1: { key: 'orange', label: 'Modéré', icon: 'i-alert' },
+      2: { key: 'red',    label: 'Élevé',  icon: 'i-xcircle' }
+    };
+    const riskMeta = level => RISK[level] || RISK[0];
+
+    const CARDINALS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
+
+    const WMO = {
+      0: ['Ciel dégagé', 'sun'], 1: ['Plutôt dégagé', 'sun'], 2: ['Éclaircies', 'partly'], 3: ['Couvert', 'cloud'],
+      45: ['Brouillard', 'fog'], 48: ['Brouillard givrant', 'fog'],
+      51: ['Bruine légère', 'rain'], 53: ['Bruine', 'rain'], 55: ['Bruine dense', 'rain'], 56: ['Bruine verglaçante', 'rain'], 57: ['Bruine verglaçante', 'rain'],
+      61: ['Pluie faible', 'rain'], 63: ['Pluie', 'rain'], 65: ['Forte pluie', 'rain'], 66: ['Pluie verglaçante', 'rain'], 67: ['Pluie verglaçante', 'rain'],
+      71: ['Neige faible', 'snow'], 73: ['Neige', 'snow'], 75: ['Forte neige', 'snow'], 77: ['Grains de neige', 'snow'],
+      80: ['Averses', 'rain'], 81: ['Averses', 'rain'], 82: ['Fortes averses', 'rain'], 85: ['Averses de neige', 'snow'], 86: ['Averses de neige', 'snow'],
+      95: ['Orage', 'storm'], 96: ['Orage avec grêle', 'storm'], 99: ['Orage avec grêle', 'storm']
+    };
+
+    /* ======================================================================
+       2. ÉTAT & HELPERS
+       ====================================================================== */
+    const dtfParisDate = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
+    const dtfTime = new Intl.DateTimeFormat('fr-FR', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const nf1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const nf2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const pad2 = n => String(n).padStart(2, '0');
+    const cap = text => text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+
+    let state = null;
+    const els = {};
+
+    function defaultOrientations() {
+      return Object.fromEntries(SPOT_IDS.map(id => [id, SPOTS[id].seaward]));
+    }
+    function loadOrientations() {
+      const result = defaultOrientations();
+      try {
+        const raw = localStorage.getItem(ORIENT_STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved && typeof saved === 'object') {
+            for (const id of SPOT_IDS) {
+              const value = Number(saved[id]);
+              if (Number.isFinite(value)) result[id] = ((Math.round(value) % 360) + 360) % 360;
+            }
+          }
+        }
+      } catch (err) { /* stockage local indisponible : on garde les valeurs par défaut */ }
+      return result;
+    }
+    function saveOrientations() {
+      try { localStorage.setItem(ORIENT_STORAGE_KEY, JSON.stringify(state.orientations)); } catch (err) { /* silencieux */ }
+    }
+    function currentOrientation(id) {
+      const value = state && state.orientations ? state.orientations[id] : null;
+      return Number.isFinite(value) ? value : SPOTS[id].seaward;
+    }
+    function orientationLabelFor(spot) {
+      const deg = currentOrientation(spot.id);
+      return `${spot.orientationPrefix} ${cardinal(deg)} (${deg}°)`;
+    }
+
+    function initState() {
+      const hash = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+      state = {
+        spotId: SPOTS[hash] ? hash : 'la-bassine',
+        loadingAll: false,
+        orientations: loadOrientations(),
+        data: Object.fromEntries(SPOT_IDS.map(id => [id, {
+          status: 'idle', model: null, raw: null, error: null, staleError: null, warning: null, loadedAt: null, refreshing: false
+        }]))
+      };
+    }
+
+    /* ---------- Dates & heures (tout est affiché en heure de Paris) ---------- */
+    function parisDateKey(input) {
+      const parts = dtfParisDate.formatToParts(input instanceof Date ? input : new Date(input));
+      let y = '', m = '', d = '';
+      for (const part of parts) {
+        if (part.type === 'year') y = part.value;
+        else if (part.type === 'month') m = part.value;
+        else if (part.type === 'day') d = part.value;
+      }
+      return `${y}-${m}-${d}`;
+    }
+    function addDays(key, amount) {
+      const [y, m, d] = key.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + amount));
+      return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
+    }
+    function fmtDateKey(key, options) {
+      return new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', ...options }).format(new Date(`${key}T12:00:00Z`));
+    }
+    function dayMeta(key) {
+      const dt = new Date(`${key}T12:00:00Z`);
+      return {
+        dateKey: key,
+        num: dt.getUTCDate(),
+        monthShort: fmtDateKey(key, { month: 'short' }),
+        weekdayFull: cap(fmtDateKey(key, { weekday: 'long' })),
+        weekdayShort: cap(fmtDateKey(key, { weekday: 'short' })),
+        short: cap(fmtDateKey(key, { weekday: 'short', day: 'numeric', month: 'short' })),
+        long: fmtDateKey(key, { weekday: 'long', day: 'numeric', month: 'long' })
+      };
+    }
+    function fmtTime(ms) { return dtfTime.format(new Date(ms)); }
+    const fmtTemp = value => Number.isFinite(value) ? String(Math.round(value)) : '—';
+    const fmtCoef = value => Number.isFinite(value) ? String(Math.round(value)) : '—';
+    const round1 = value => Math.round(value * 10) / 10;
+    const fmtWave = value => Number.isFinite(value) ? nf1.format(value) : '—';
+    const fmtWave2 = value => Number.isFinite(value) ? nf2.format(value) : '—';
+    const fmtPeriod = value => Number.isFinite(value) ? nf1.format(value) : '—';
+    const fmtGust = value => Number.isFinite(value) ? String(Math.round(value)) : '—';
+    const fmtTide = value => Number.isFinite(value) ? nf2.format(value) : '—';
+    function fmtTrim(value) {
+      if (!Number.isFinite(value)) return '—';
+      const rounded = round1(value);
+      return Number.isInteger(rounded) ? String(Math.round(rounded)) : nf1.format(rounded);
+    }
+    const fmtWind = fmtTrim;
+    const fmtWater = fmtTrim;
+
+    /* ---------- Vent & orientation ---------- */
+    function normDeg(deg) { return ((deg % 360) + 360) % 360; }
+    function angleDiff(a, b) {
+      const diff = Math.abs(normDeg(a) - normDeg(b)) % 360;
+      return diff > 180 ? 360 - diff : diff;
+    }
+    function cardinal(deg) {
+      const index = Math.round(normDeg(deg) / 22.5) % 16;
+      return CARDINALS[index];
+    }
+    function beaufort(knots) {
+      const bounds = [1, 4, 7, 11, 17, 22, 28, 34, 41, 48, 56, 64];
+      let force = 0;
+      for (const limit of bounds) { if (knots >= limit) force++; else break; }
+      return force;
+    }
+    function orientationFor(windFromDeg, seawardDeg) {
+      const diff = angleDiff(windFromDeg, seawardDeg);
+      if (diff <= 45)  return { key: 'onshore',       label: 'On-shore',   note: 'du large vers la terre' };
+      if (diff <= 90)  return { key: 'side-onshore',  label: 'Side-shore', note: 'side-onshore' };
+      if (diff <= 135) return { key: 'side-offshore', label: 'Side-shore', note: 'side-offshore' };
+      return { key: 'offshore', label: 'Off-shore', note: 'de la terre vers le large' };
+    }
+
+    /* ---------- Seuils métier ---------- */
+    function windSpeedRisk(v) {
+      if (!Number.isFinite(v)) return 1;
+      if (v >= 10 && v <= 20) return 0;
+      if (v < 8 || v > 25) return 2;
+      return 1;
+    }
+    function waveRisk(h) {
+      if (h == null || !Number.isFinite(h)) return 1;
+      if (h < 0.8) return 0;
+      if (h <= 1.2) return 1;
+      return 2;
+    }
+    function tideRisk(coef) {
+      if (coef == null || !Number.isFinite(coef)) return 1;
+      return coef > 90 ? 2 : 0;
+    }
+    // Rafales (Beaufort) : ≤ 21 nds = F5 max (faible), 22–27 = F6 (modéré), ≥ 28 = F7+ (élevé).
+    function gustRisk(knots) {
+      if (knots == null || !Number.isFinite(knots)) return 0; // donnée absente : ne pénalise pas
+      const rounded = Math.round(knots);
+      if (rounded <= 21) return 0;
+      if (rounded <= 27) return 1;
+      return 2;
+    }
+    function gustReason(knots) {
+      const level = gustRisk(knots);
+      if (level === 0) return '';
+      const rounded = Math.round(knots);
+      if (level === 1) return `rafales soutenues (${rounded} nds)`;
+      return `rafales fortes (${rounded} nds)`;
+    }
+    function windReason(v) {
+      const level = windSpeedRisk(v);
+      if (level === 0) return '';
+      if (v < 8) return `vent trop faible (${fmtWind(v)} nds)`;
+      if (v < 10) return `vent un peu juste (${fmtWind(v)} nds)`;
+      if (v <= 25) return `vent soutenu (${fmtWind(v)} nds)`;
+      return `vent fort (${fmtWind(v)} nds)`;
+    }
+    function waveReason(h) {
+      const level = waveRisk(h);
+      if (level === 0) return '';
+      if (h == null) return 'vagues non disponibles';
+      if (level === 1) return `vagues de ${fmtWave(h)} m`;
+      return `vagues de ${fmtWave(h)} m (> 1,2 m)`;
+    }
+    function tideReason(coef) {
+      if (coef == null) return 'coefficient de marée indisponible';
+      return coef > 90 ? `coefficient ${fmtCoef(coef)} (> 90)` : '';
+    }
+    function joinFr(items) {
+      const list = items.filter(Boolean);
+      if (list.length <= 1) return list[0] || '';
+      return `${list.slice(0, -1).join(', ')} et ${list[list.length - 1]}`;
+    }
+    function weatherInfo(code) {
+      const entry = WMO[code] || ['Conditions variables', 'cloud'];
+      return { label: entry[0], tone: entry[1], icon: `i-${entry[1]}` };
+    }
+    function wetsuitFor(waterC) {
+      if (waterC == null || !Number.isFinite(waterC)) return null;
+      if (waterC < 12) return { thickness: '5/4 mm', extras: 'bottes, gants et cagoule' };
+      if (waterC < 15) return { thickness: '4/3 mm', extras: 'chaussons et gants' };
+      if (waterC < 18) return { thickness: '3/2 mm', extras: 'chaussons (ou 4/3 mm si frileux)' };
+      if (waterC < 22) return { thickness: '2/1 mm ou shorty', extras: 'lycra en cas de vent' };
+      return { thickness: 'lycra ou shorty', extras: 'protection solaire' };
+    }
+
+    /* ======================================================================
+       3. APPELS API
+       ====================================================================== */
+    const API = {
+      weather: 'https://api.open-meteo.com/v1/forecast',
+      marine: 'https://marine-api.open-meteo.com/v1/marine',
+      tides: 'https://coefmaree.fr/api/v1/tides.php'
+    };
+
+    function buildWeatherUrl(spot) {
+      const params = new URLSearchParams({
+        latitude: String(spot.lat), longitude: String(spot.lon),
+        hourly: 'temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m',
+        daily: 'weather_code,temperature_2m_max,temperature_2m_min',
+        wind_speed_unit: 'kn',
+        timeformat: 'unixtime',
+        timezone: TZ,
+        past_days: '1',
+        forecast_days: String(FETCH_DAYS)
+      });
+      return `${API.weather}?${params.toString()}`;
+    }
+    function buildMarineUrl(spot) {
+      const params = new URLSearchParams({
+        latitude: String(spot.lat), longitude: String(spot.lon),
+        hourly: 'wave_height,wave_period,sea_surface_temperature',
+        timeformat: 'unixtime',
+        timezone: TZ,
+        cell_selection: 'sea',
+        past_days: '1',
+        forecast_days: String(FETCH_DAYS)
+      });
+      return `${API.marine}?${params.toString()}`;
+    }
+    function buildTideUrl(spot, todayKey) {
+      const params = new URLSearchParams({
+        lieu: spot.tideSlug, jours: String(TIDE_DAYS), from: todayKey, tz: TZ
+      });
+      return `${API.tides}?${params.toString()}`;
+    }
+    async function fetchJSON(url, label) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      try {
+        let response;
+        try {
+          response = await fetch(url, { signal: controller.signal, cache: 'no-store', headers: { Accept: 'application/json' } });
+        } catch (err) {
+          throw new Error(err && err.name === 'AbortError' ? 'délai dépassé' : 'réseau indisponible');
+        }
+        let data = null;
+        try { data = await response.json(); } catch (err) { data = null; }
+        if (!response.ok || (data && data.error)) {
+          let reason = `HTTP ${response.status}`;
+          if (data) {
+            if (typeof data.reason === 'string') reason = data.reason;
+            else if (typeof data.error === 'string') reason = data.error;
+            else if (typeof data.message === 'string') reason = data.message;
+          }
+          throw new Error(reason);
+        }
+        if (!data) throw new Error('réponse illisible');
+        return data;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    async function fetchTides(spot, todayKey) {
+      try {
+        const data = await fetchJSON(buildTideUrl(spot, todayKey), 'Marées');
+        if (Array.isArray(data.extremes) && data.extremes.length) return data;
+        throw new Error('réponse vide');
+      } catch (primaryError) {
+        // Repli : flux statique (mêmes données, fenêtre plus large).
+        const fallback = await fetchJSON(`https://coefmaree.fr/api/v1/tides/${encodeURIComponent(spot.tideSlug)}.json`, 'Marées');
+        if (!Array.isArray(fallback.extremes) || !fallback.extremes.length) throw primaryError;
+        return fallback;
+      }
+    }
+    const errorText = err => {
+      if (!err) return 'erreur inconnue';
+      if (typeof err === 'string') return err;
+      return err.message || 'erreur inconnue';
+    };
+
+    /* ======================================================================
+       4. CONSTRUCTION DU MODÈLE (créneaux + risque)
+       ====================================================================== */
+    function chooseDefaultSlot(slots) {
+      if (!slots.length) return 0;
+      const upcoming = slots.map((slot, index) => ({ slot, index })).filter(item => !item.slot.past);
+      const pool = upcoming.length ? upcoming : slots.map((slot, index) => ({ slot, index }));
+      pool.sort((a, b) =>
+        a.slot.risk - b.slot.risk ||
+        (Number(b.slot.inProgress) - Number(a.slot.inProgress)) ||
+        a.slot.startMs - b.slot.startMs
+      );
+      return pool[0].index;
+    }
+
+    function buildSlot(spot, high, index, wTimes, w, m, mIndex, now) {
+      const startMs = high.ms - 2 * MS_HOUR;
+      const endMs = high.ms + 2 * MS_HOUR;
+      const seaward = currentOrientation(spot.id);
+      const samples = [];
+
+      for (let i = 0; i < wTimes.length; i++) {
+        const t = wTimes[i];
+        if (t < startMs || t > endMs) continue;
+        const wind = Number(w.wind_speed_10m && w.wind_speed_10m[i]);
+        const dir = Number(w.wind_direction_10m && w.wind_direction_10m[i]);
+        if (!Number.isFinite(wind) || !Number.isFinite(dir)) continue;
+        const gustRaw = Number(w.wind_gusts_10m && w.wind_gusts_10m[i]);
+        const j = mIndex.get(t);
+        let wave = null, period = null, water = null;
+        if (m && j != null) {
+          const wh = m.wave_height && m.wave_height[j];
+          const wp = m.wave_period && m.wave_period[j];
+          const ws = m.sea_surface_temperature && m.sea_surface_temperature[j];
+          if (Number.isFinite(wh)) wave = wh;
+          if (Number.isFinite(wp)) period = wp;
+          if (Number.isFinite(ws)) water = ws;
+        }
+        const temp = Number(w.temperature_2m && w.temperature_2m[i]);
+        const code = Number(w.weather_code && w.weather_code[i]);
+        samples.push({
+          t, wind,
+          gust: Number.isFinite(gustRaw) ? Math.round(gustRaw) : null,
+          dir: normDeg(dir),
+          temp: Number.isFinite(temp) ? temp : null,
+          code: Number.isFinite(code) ? code : 3,
+          wave, period, water
+        });
+      }
+      if (!samples.length) return null;
+
+      // Échantillon le plus proche de la pleine mer (températures, météo du créneau)
+      const pmSample = samples.reduce((best, s) => Math.abs(s.t - high.ms) < Math.abs(best.t - high.ms) ? s : best, samples[0]);
+
+      // Vent : maximum de la fenêtre (approche sécurité). On arrondit à la précision affichée
+      // pour que le seuil appliqué corresponde toujours au nombre lu sur la carte.
+      const windPeak = samples.reduce((best, s) => s.wind > best.wind ? s : best, samples[0]);
+      const windMax = round1(windPeak.wind);
+      const windSpeedLevel = windSpeedRisk(windMax);
+
+      // Rafales : maximum de la fenêtre (entier de nœuds), noté selon l'échelle Beaufort F6/F7.
+      const gustSamples = samples.filter(s => s.gust != null);
+      const gustPeak = gustSamples.length ? gustSamples.reduce((best, s) => s.gust > best.gust ? s : best, gustSamples[0]) : null;
+      const gustMax = gustPeak ? gustPeak.gust : null;
+      const gustLevel = gustRisk(gustMax);
+      const windLevel = Math.max(windSpeedLevel, gustLevel);
+      let windFactorReason = '';
+      if (windLevel > 0) windFactorReason = gustLevel > windSpeedLevel ? gustReason(gustMax) : windReason(windMax);
+
+      // Vagues : maximum de la fenêtre, même principe d'arrondi que l'affichage (0,1 m).
+      const waveSamples = samples.filter(s => s.wave != null);
+      const wavePeak = waveSamples.length ? waveSamples.reduce((best, s) => s.wave > best.wave ? s : best, waveSamples[0]) : null;
+      const waveMax = wavePeak ? round1(wavePeak.wave) : null;
+      const wavePeriod = wavePeak && wavePeak.period != null ? wavePeak.period : (samples.find(s => s.period != null)?.period ?? null);
+      const waveLevel = waveRisk(waveMax);
+      const waveFactorReason = waveReason(waveMax);
+
+      // Coeff. de marée : coefficient de la pleine mer
+      const coef = Number.isFinite(high.coef) ? high.coef : null;
+      const tideLevel = tideRisk(coef);
+      const tideFactorReason = tideReason(coef);
+
+      // Orientation : heures clairement off-shore (vent de terre, >= 6 nds), selon l'azimut paramétré du spot.
+      const offshoreSamples = samples.filter(s => s.wind >= 6 && orientationFor(s.dir, seaward).key === 'offshore');
+      const anyOffshore = offshoreSamples.length > 0;
+      const offshoreAlert = offshoreSamples.length >= 2;
+      const displaySample = anyOffshore
+        ? offshoreSamples.reduce((best, s) => s.wind > best.wind ? s : best, offshoreSamples[0])
+        : windPeak;
+      const orientInfo = orientationFor(displaySample.dir, seaward);
+      let orientLevel = 0, orientReason = '';
+      if (offshoreAlert) { orientLevel = 2; orientReason = 'vent off-shore pendant au moins 2 h dans la fenêtre'; }
+      else if (anyOffshore) { orientLevel = 1; orientReason = 'vent off-shore temporaire'; }
+      else if (orientInfo.key === 'onshore') { orientLevel = 1; orientReason = 'vent on-shore, à éviter'; }
+      const orientFactorReason = orientReason || `orientation favorable (${orientInfo.note})`;
+
+      // Notes par critère & note globale (la plus défavorable l'emporte)
+      const factors = [];
+      if (windLevel > 0) factors.push({ key: 'wind', level: windLevel, reason: windFactorReason });
+      if (waveLevel > 0) factors.push({ key: 'waves', level: waveLevel, reason: waveFactorReason });
+      if (tideLevel > 0) factors.push({ key: 'tide', level: tideLevel, reason: tideFactorReason });
+      if (orientLevel > 0) factors.push({ key: 'orient', level: orientLevel, reason: orientFactorReason });
+      const risk = Math.max(windLevel, waveLevel, tideLevel, orientLevel);
+      const redReasons = factors.filter(f => f.level === 2).map(f => f.reason);
+      const orangeReasons = factors.filter(f => f.level === 1).map(f => f.reason);
+      let verdict;
+      if (risk === 0) verdict = 'Conditions idéales pour une reprise en toute sécurité.';
+      else if (risk === 1) verdict = `Prudence : ${joinFr(orangeReasons)}. Restez près du bord.`;
+      else verdict = `Sortie déconseillée : ${joinFr(redReasons)}.`;
+
+      // Températures & combinaison
+      const water = pmSample.water ?? samples.find(s => s.water != null)?.water ?? null;
+      const air = pmSample.temp;
+      const wetsuit = wetsuitFor(water);
+      const weather = weatherInfo(pmSample.code);
+      const hour = Number(fmtTime(high.ms).slice(0, 2));
+      const periodLabel = hour < 6 ? 'Nuit' : hour < 12 ? 'Matin' : hour < 18 ? 'Après-midi' : 'Soir';
+      const windDirRounded = Math.round(normDeg(displaySample.dir)) % 360;
+
+      return {
+        index, startMs, endMs, period: periodLabel,
+        past: endMs < now, inProgress: startMs <= now && now <= endMs,
+        highTide: { ms: high.ms, height: high.height, coef, level: tideLevel, reason: tideFactorReason },
+        risk, verdict, factors, weather,
+        wind: {
+          max: windMax, level: windLevel, speedLevel: windSpeedLevel,
+          gustMax, gustLevel, gustBeaufort: gustMax == null ? null : beaufort(gustMax),
+          reason: windFactorReason || 'vent et rafales dans les seuils',
+          dir: windDirRounded, cardinal: cardinal(windDirRounded),
+          beaufort: beaufort(windMax)
+        },
+        orient: {
+          key: orientInfo.key, label: orientInfo.label, note: orientInfo.note,
+          level: orientLevel, reason: orientFactorReason
+        },
+        waves: { max: waveMax, period: wavePeriod, level: waveLevel, reason: waveFactorReason || 'hauteur sous 0,8 m' },
+        temp: { air, water },
+        tide: { coef, level: tideLevel, reason: tideFactorReason || 'coefficient ≤ 90' },
+        wetsuit,
+        offshoreCount: offshoreSamples.length,
+        hours: samples.map(s => ({ t: s.t, wind: s.wind, gust: s.gust, dir: Math.round(normDeg(s.dir)) % 360, wave: s.wave, period: s.period, temp: s.temp, code: s.code }))
+      };
+    }
+
+    function buildModel(spotId, raw, todayKey) {
+      const spot = SPOTS[spotId];
+      const { weather, marine, tides } = raw;
+      const w = weather.hourly;
+      const wTimes = w.time.map(t => t * 1000);
+      const m = marine && marine.hourly ? marine.hourly : null;
+      const mIndex = new Map();
+      if (m && m.time) m.time.forEach((t, i) => mIndex.set(t * 1000, i));
+
+      const dailyMap = new Map();
+      const daily = weather.daily;
+      if (daily && daily.time) {
+        daily.time.forEach((t, i) => {
+          dailyMap.set(parisDateKey(t * 1000), {
+            code: daily.weather_code ? daily.weather_code[i] : null,
+            tmin: daily.temperature_2m_min ? daily.temperature_2m_min[i] : null,
+            tmax: daily.temperature_2m_max ? daily.temperature_2m_max[i] : null
+          });
+        });
+      }
+
+      const highs = (tides.extremes || [])
+        .filter(item => item && item.type === 'high')
+        .map(item => ({
+          ms: new Date(item.datetime).getTime(),
+          height: item.height_m == null ? null : Number(item.height_m),
+          coef: item.coefficient == null ? null : Number(item.coefficient)
+        }))
+        .filter(item => Number.isFinite(item.ms))
+        .sort((a, b) => a.ms - b.ms);
+
+      const now = Date.now();
+      const days = [];
+
+      for (let d = 0; d < DAY_COUNT; d++) {
+        const key = addDays(todayKey, d);
+        const meta = dayMeta(key);
+        const dayHighs = highs.filter(h => parisDateKey(h.ms) === key);
+        const slots = dayHighs.map((high, slotIndex) => buildSlot(spot, high, slotIndex, wTimes, w, m, mIndex, now)).filter(Boolean);
+        const defaultSlotIndex = chooseDefaultSlot(slots);
+        const defaultSlot = slots[defaultSlotIndex] || null;
+
+        const dailyInfo = dailyMap.get(key);
+        const code = dailyInfo && dailyInfo.code != null ? dailyInfo.code : (defaultSlot ? defaultSlot.weather.code : 3);
+        const wInfo = weatherInfo(code);
+        let tmin = dailyInfo ? dailyInfo.tmin : null;
+        let tmax = dailyInfo ? dailyInfo.tmax : null;
+        if (!Number.isFinite(tmin)) tmin = defaultSlot ? defaultSlot.temp.air : null;
+        if (!Number.isFinite(tmax)) tmax = defaultSlot ? defaultSlot.temp.air : null;
+
+        const day = {
+          key, index: d, ...meta,
+          isToday: d === 0,
+          slots, defaultSlotIndex,
+          bestRisk: defaultSlot ? defaultSlot.risk : null,
+          weather: { ...wInfo, code, tmin, tmax }
+        };
+        day.slots.forEach(slot => { slot.day = day; });
+        days.push(day);
+      }
+
+      const allSlots = days.flatMap(day => day.slots);
+      const upcoming = allSlots.filter(slot => !slot.past);
+      const pool = upcoming.length ? upcoming : allSlots;
+      const bestSlot = pool.slice().sort((a, b) =>
+        a.risk - b.risk ||
+        (Number(b.inProgress) - Number(a.inProgress)) ||
+        a.startMs - b.startMs
+      )[0] || null;
+
+      const greenDays = days.filter(day => day.slots.some(slot => slot.risk === 0 && !slot.past)).length;
+      const daySegments = days.map(day => {
+        const remaining = day.slots.filter(slot => !slot.past);
+        const level = remaining.length ? Math.min(...remaining.map(slot => slot.risk)) : null;
+        const label = level == null
+          ? `${day.weekdayFull} ${day.num} : journée terminée`
+          : `${day.weekdayFull} ${day.num} : ${riskMeta(level).label.toLowerCase()}`;
+        return { level, label };
+      });
+      const waterTemp = bestSlot?.temp.water ?? upcoming.find(s => s.temp.water != null)?.temp.water ?? allSlots.find(s => s.temp.water != null)?.temp.water ?? null;
+
+      return {
+        spotId, days, allSlots, bestSlot, greenDays,
+        greenSlots: upcoming.filter(slot => slot.risk === 0).length,
+        daySegments, waterTemp,
+        wetsuit: wetsuitFor(waterTemp),
+        partialMarine: !m,
+        generatedAt: Date.now()
+      };
+    }
+
+    /* ======================================================================
+       5. CHARGEMENT DES DONNÉES
+       ====================================================================== */
+    const isBusy = entry => entry.refreshing || entry.status === 'loading' || entry.status === 'idle';
+
+    async function loadSpot(id) {
+      const spot = SPOTS[id];
+      const entry = state.data[id];
+      const todayKey = parisDateKey(new Date());
+
+      const results = await Promise.allSettled([
+        fetchJSON(buildWeatherUrl(spot), 'Météo & vent'),
+        fetchJSON(buildMarineUrl(spot), 'Vagues & eau'),
+        fetchTides(spot, todayKey)
+      ]);
+      const [weatherRes, marineRes, tidesRes] = results;
+
+      const weather = weatherRes.status === 'fulfilled' ? weatherRes.value : null;
+      const marine = marineRes.status === 'fulfilled' ? marineRes.value : null;
+      const tides = tidesRes.status === 'fulfilled' ? tidesRes.value : null;
+
+      const problems = [];
+      if (!weather) problems.push(`Météo et vent (Open-Meteo) : ${errorText(weatherRes.reason)}`);
+      if (!tides) problems.push(`Marées (coefmaree.fr) : ${errorText(tidesRes.reason)}`);
+
+      if (!weather || !tides) {
+        const message = problems.join(' · ');
+        if (entry.model) { entry.staleError = message; entry.refreshing = false; }
+        else { entry.error = message; entry.status = 'error'; entry.model = null; entry.refreshing = false; }
+        return;
+      }
+
+      try {
+        const raw = { weather, marine, tides, todayKey };
+        const model = buildModel(id, raw, todayKey);
+        if (!model.allSlots.length) throw new Error('aucune pleine mer exploitable dans les données de marée');
+        entry.raw = raw;
+        entry.model = model;
+        entry.status = 'ready';
+        entry.loadedAt = Date.now();
+        entry.error = null;
+        entry.staleError = null;
+        entry.warning = marine ? null : `Vagues et eau indisponibles (Open-Meteo Marine) : ${errorText(marineRes.reason)}`;
+      } catch (err) {
+        const message = `Prévisions : ${errorText(err)}`;
+        if (entry.model) entry.staleError = message;
+        else { entry.error = message; entry.status = 'error'; entry.model = null; }
+      } finally {
+        entry.refreshing = false;
+      }
+    }
+
+    // Recalcule les modèles à partir des données déjà reçues (changement d'orientation de côte), sans nouvel appel API.
+    function rebuildModels() {
+      for (const id of SPOT_IDS) {
+        const entry = state.data[id];
+        if (!entry || !entry.raw) continue;
+        try {
+          const model = buildModel(id, entry.raw, entry.raw.todayKey);
+          if (model.allSlots.length) entry.model = model;
+        } catch (err) { /* on conserve l'ancien modèle en cas d'erreur inattendue */ }
+      }
+    }
+
+    async function loadAll() {
+      if (state.loadingAll) return;
+      state.loadingAll = true;
+      SPOT_IDS.forEach(id => {
+        const entry = state.data[id];
+        if (entry.model) { entry.refreshing = true; entry.staleError = null; }
+        else { entry.status = 'loading'; entry.error = null; }
+      });
+      renderApp();
+
+      await Promise.all(SPOT_IDS.map(async id => {
+        try {
+          await loadSpot(id);
+        } catch (err) {
+          const entry = state.data[id];
+          if (entry.model) { entry.staleError = errorText(err); entry.refreshing = false; }
+          else { entry.error = errorText(err); entry.status = 'error'; entry.refreshing = false; }
+        }
+        renderApp();
+      }));
+
+      state.loadingAll = false;
+      renderApp();
+    }
+
+    /* ======================================================================
+       6. GABARITS HTML
+       ====================================================================== */
+    function riskPill(level) {
+      const meta = riskMeta(level);
+      return `<span class="risk-pill risk-${meta.key}"><svg class="icon" aria-hidden="true"><use href="#${meta.icon}"/></svg>${meta.label}</span>`;
+    }
+    function compassSvg(seaward, windFrom, ariaLabel, uid) {
+      const cx = 70, cy = 70, rOuter = 64, rInner = 56.5, rWind = 45;
+      const clipId = `compass-clip-${uid}`;
+      const toRad = bearing => (bearing - 90) * Math.PI / 180;
+      const pt = (bearing, radius) => [
+        cx + radius * Math.cos(toRad(bearing)),
+        cy + radius * Math.sin(toRad(bearing))
+      ];
+      const f = n => n.toFixed(1);
+
+      const seaLabelPos = pt(seaward, 34);
+      const landLabelPos = pt(seaward + 180, 34);
+
+      // Fleche du vent : part du point d'ouverture (direction d'ou provient le vent) et pointe vers l'oppose.
+      let windMarkup = '';
+      if (Number.isFinite(windFrom)) {
+        const [x1, y1] = pt(windFrom, rWind);
+        const [x2, y2] = pt(windFrom + 180, rWind);
+        const dx = x2 - x1, dy = y2 - y1;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len, uy = dy / len;
+        const headLen = 9.5, headHalf = 5;
+        const bx = x2 - ux * headLen, by = y2 - uy * headLen;
+        const lineEndX = x2 - ux * (headLen - 1.5), lineEndY = y2 - uy * (headLen - 1.5);
+        const p1 = `${f(x2)},${f(y2)}`;
+        const p2 = `${f(bx + uy * headHalf)},${f(by - ux * headHalf)}`;
+        const p3 = `${f(bx - uy * headHalf)},${f(by + ux * headHalf)}`;
+        windMarkup = `
+          <circle cx="${f(x1)}" cy="${f(y1)}" r="3.4" fill="#f4c16d" stroke="#08222d" stroke-width="1.6"/>
+          <line x1="${f(x1)}" y1="${f(y1)}" x2="${f(lineEndX)}" y2="${f(lineEndY)}" stroke="#f4c16d" stroke-width="2.8" stroke-linecap="round"/>
+          <polygon points="${p1} ${p2} ${p3}" fill="#f4c16d"/>`;
+      } else {
+        windMarkup = `<text x="70" y="71" text-anchor="middle" font-size="8" font-weight="800" fill="#f4c16d" font-family="Manrope, sans-serif">CALME</text>`;
+      }
+
+      // Points cardinaux sur l'anneau extérieur
+      const cardinals = [
+        { label: 'N', bearing: 0, color: '#f4c16d' },
+        { label: 'E', bearing: 90, color: '#f7f1e3' },
+        { label: 'S', bearing: 180, color: '#f7f1e3' },
+        { label: 'O', bearing: 270, color: '#f7f1e3' }
+      ].map(c => {
+        const [x, y] = pt(c.bearing, 60.2);
+        return `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" font-size="6.8" font-weight="800" fill="${c.color}" font-family="Manrope, sans-serif">${c.label}</text>`;
+      }).join('');
+
+      return `<svg class="compass-svg" viewBox="0 0 140 140" role="img" aria-label="${esc(ariaLabel)}">
+        <title>${esc(ariaLabel)}</title>
+        <defs>
+          <clipPath id="${clipId}"><circle cx="70" cy="70" r="${rInner}"/></clipPath>
+        </defs>
+        <circle cx="70" cy="70" r="${rOuter}" fill="#08222d"/>
+        <circle cx="70" cy="70" r="${rInner}" fill="#134856"/>
+        <g clip-path="url(#${clipId})">
+          <g transform="rotate(${seaward} 70 70)">
+            <rect x="8" y="70" width="124" height="62" fill="#3c4f49"/>
+            <path d="M22 80h96M14 90h112M26 100h88M16 110h108M28 120h84" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <path d="M8 70H132" stroke="#f5eddc" stroke-width="2.1"/>
+            <path d="M42 40c4-3.5 8-3.5 12 0s8 3.5 12 0M58 50c4-3.5 8-3.5 12 0s8 3.5 12 0" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+        </g>
+        <circle cx="70" cy="70" r="${rOuter}" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+        <circle cx="70" cy="70" r="${rInner}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+        ${cardinals}
+        <text x="${f(seaLabelPos[0])}" y="${f(seaLabelPos[1])}" text-anchor="middle" dominant-baseline="central" font-size="5.7" font-weight="800" letter-spacing="0.6" fill="rgba(255,255,255,0.78)" font-family="Manrope, sans-serif">LARGE</text>
+        <text x="${f(landLabelPos[0])}" y="${f(landLabelPos[1])}" text-anchor="middle" dominant-baseline="central" font-size="5.7" font-weight="800" letter-spacing="0.6" fill="rgba(255,255,255,0.66)" font-family="Manrope, sans-serif">TERRE</text>
+        ${windMarkup}
+      </svg>`;
+    }
+
+    function skeletonQuickRead() {
+      const item = `<div class="qr-item" aria-hidden="true"><span class="skeleton sk-circle"></span><div class="qr-content"><span class="skeleton sk-line w40"></span><span class="skeleton sk-line lg w85"></span><span class="skeleton sk-line w60"></span></div></div>`;
+      return item + item + item;
+    }
+    function skeletonForecast() {
+      const card = `<div class="sk-card" aria-hidden="true">
+        <div class="sk-row"><span class="skeleton sk-square"></span><div class="sk-col"><span class="skeleton sk-line w50"></span><span class="skeleton sk-line w70"></span></div><span class="skeleton sk-pill"></span></div>
+        <span class="skeleton sk-bar"></span>
+        <div class="sk-row between"><span class="skeleton sk-line w55"></span><span class="skeleton sk-pill tall"></span></div>
+        <div class="sk-row"><span class="skeleton sk-compass"></span><div class="sk-col grow"><span class="skeleton sk-line w45"></span><span class="skeleton sk-line xl w60"></span><span class="skeleton sk-line w80"></span><span class="skeleton sk-pill wide"></span></div></div>
+        <div class="sk-row"><span class="skeleton sk-tile"></span><span class="skeleton sk-tile"></span><span class="skeleton sk-tile"></span></div>
+      </div>`;
+      return `<div class="forecast-grid" aria-hidden="true">${card}${card}${card}${card}</div>`;
+    }
+
+    function qrItem({ icon, tone = '', label, valueHtml, subHtml = '', extraHtml = '' }) {
+      return `<div class="qr-item">
+        <span class="qr-icon ${tone}" aria-hidden="true"><svg class="icon"><use href="#${icon}"/></svg></span>
+        <div class="qr-content">
+          <p class="qr-label">${label}</p>
+          <div class="qr-value-row">${valueHtml}</div>
+          ${subHtml ? `<p class="qr-sub">${subHtml}</p>` : ''}
+          ${extraHtml}
+        </div>
+      </div>`;
+    }
+
+    function renderSkeletons() {
+      els.quickRead.innerHTML = skeletonQuickRead();
+      els.forecastContent.setAttribute('aria-busy', 'true');
+      els.forecastContent.innerHTML = skeletonForecast();
+    }
+
+    /* ======================================================================
+       7. RENDU
+       ====================================================================== */
+    function spotStateInfo(entry) {
+      if (entry.refreshing) return { state: 'loading', text: 'Actualisation' };
+      if (entry.status === 'loading' || entry.status === 'idle') return { state: 'loading', text: 'Chargement' };
+      if (entry.status === 'error') return { state: 'error', text: 'Erreur' };
+      if (entry.staleError) return { state: 'partial', text: 'Non actualisé' };
+      if (entry.model && entry.model.partialMarine) return { state: 'partial', text: 'Partiel' };
+      return { state: 'ready', text: 'À jour' };
+    }
+
+    function renderLiveAndRefresh() {
+      const anyBusy = SPOT_IDS.some(id => isBusy(state.data[id])) || state.loadingAll;
+      const current = state.data[state.spotId];
+      let liveState = 'ready', text = 'Chargement…';
+
+      if (!current.model && (anyBusy || current.status === 'loading')) {
+        liveState = 'loading'; text = 'Connexion aux modèles…';
+      } else if (anyBusy) {
+        liveState = 'loading'; text = current.model ? 'Actualisation en cours…' : 'Connexion aux modèles…';
+      } else if (current.status === 'error') {
+        liveState = 'error'; text = 'Données indisponibles';
+      } else if (current.staleError) {
+        liveState = 'warn'; text = `Données de ${fmtTime(current.loadedAt)} · actualisation échouée`;
+      } else if (current.model && current.model.partialMarine) {
+        liveState = 'warn'; text = `Données partielles · maj ${fmtTime(current.loadedAt)}`;
+      } else if (current.model) {
+        liveState = 'ready'; text = `Données live · maj ${fmtTime(current.loadedAt)}`;
+      }
+
+      els.livePill.dataset.state = liveState;
+      els.liveText.textContent = text;
+      const anyLoaded = SPOT_IDS.some(id => Boolean(state.data[id].model));
+      els.refreshBtn.disabled = anyBusy;
+      els.refreshBtn.classList.toggle('is-busy', anyBusy);
+      els.refreshBtn.setAttribute('aria-busy', String(anyBusy));
+      els.refreshLabel.textContent = anyBusy ? (anyLoaded ? 'Actualisation…' : 'Chargement…') : 'Actualiser';
+    }
+
+    function renderSpotButtons() {
+      $$('.spot-card', els.spotPicker).forEach(btn => {
+        const id = btn.dataset.spot;
+        const entry = state.data[id];
+        const info = spotStateInfo(entry);
+        btn.setAttribute('aria-pressed', String(id === state.spotId));
+        btn.dataset.state = info.state;
+        const stateEl = $('.spot-state', btn);
+        if (stateEl) stateEl.textContent = info.text;
+        const labelEl = $('.spot-name', btn);
+        if (labelEl && SPOTS[id]) labelEl.textContent = SPOTS[id].name;
+      });
+    }
+
+    /* ---------- Recommandation : quel spot privilégier sur un créneau ? ---------- */
+    function recoPreference(id) {
+      const index = RECO_PREFERENCE.indexOf(id);
+      return index < 0 ? RECO_PREFERENCE.length : index;
+    }
+    function nearestSlotForEvent(model, eventMs) {
+      let best = null;
+      let bestDiff = Infinity;
+      for (const day of model.days) {
+        for (const slot of day.slots) {
+          const diff = Math.abs(slot.highTide.ms - eventMs);
+          if (diff < bestDiff) { bestDiff = diff; best = slot; }
+        }
+      }
+      return best && bestDiff <= 90 * 60000 ? best : null;
+    }
+    function waveSortValue(slot) {
+      return slot.waves && slot.waves.max != null ? slot.waves.max : 99;
+    }
+    function orientationRank(slot) {
+      switch (slot.orient.key) {
+        case 'side-onshore': return 0;
+        case 'side-offshore': return 1;
+        case 'onshore': return 2;
+        default: return 3; // offshore
+      }
+    }
+    function recommendationForSlot(referenceSlot) {
+      const eventMs = referenceSlot.highTide.ms;
+      const entries = SPOT_IDS.map(id => {
+        const spot = SPOTS[id];
+        const entry = state.data[id];
+        const model = entry ? entry.model : null;
+        const availability = spot.tideWindowOnly ? 'PM ± 2 h uniquement' : 'Toujours navigable';
+        if (!model) {
+          const pending = !entry || isBusy(entry);
+          return { id, spot, availability, slot: null, available: false, pending, reason: pending ? 'Chargement…' : 'Données indisponibles' };
+        }
+        const candidate = id === state.spotId ? referenceSlot : nearestSlotForEvent(model, eventMs);
+        if (!candidate) {
+          return { id, spot, availability, slot: null, available: false, pending: false, reason: 'Pas de pleine mer correspondante' };
+        }
+        // Contrainte de hauteur d'eau : un spot "fenêtre" n'est éligible que dans sa fenêtre PM ± 2 h.
+        if (spot.tideWindowOnly && (eventMs < candidate.startMs || eventMs > candidate.endMs)) {
+          return { id, spot, availability, slot: null, available: false, pending: false, reason: 'Hors fenêtre PM ± 2 h' };
+        }
+        return { id, spot, availability, slot: candidate, available: true, pending: false, reason: '' };
+      });
+
+      const candidates = entries.filter(entry => entry.available);
+      candidates.sort((a, b) =>
+        a.slot.risk - b.slot.risk ||
+        waveSortValue(a.slot) - waveSortValue(b.slot) ||
+        orientationRank(a.slot) - orientationRank(b.slot) ||
+        Math.abs(a.slot.wind.max - 15) - Math.abs(b.slot.wind.max - 15) ||
+        recoPreference(a.id) - recoPreference(b.id)
+      );
+      candidates.forEach((entry, index) => { entry.rank = index + 1; });
+      const unavailable = entries.filter(entry => !entry.available);
+      return { eventMs, best: candidates[0] || null, candidates, entries: [...candidates, ...unavailable] };
+    }
+    function recoStatus(entry) {
+      if (entry.rank === 1) return entry.slot.risk === 2 ? 'Le moins défavorable' : 'À privilégier';
+      if (entry.slot.risk === 2) return 'À éviter';
+      return 'Alternative';
+    }
+    function recoBlockHtml(referenceSlot) {
+      const reco = recommendationForSlot(referenceSlot);
+      const rows = reco.entries.map(entry => {
+        const isBest = entry.rank === 1;
+        const isCurrent = entry.id === state.spotId;
+        if (!entry.available) {
+          return `<div class="reco-row is-unavailable" data-reco-id="${entry.id}" title="${esc(entry.reason)}">
+            <span class="reco-rank" aria-hidden="true">–</span>
+            <span class="reco-main"><span class="reco-name">${esc(entry.spot.name)}</span><span class="reco-meta">${esc(entry.availability)} · ${esc(entry.reason)}</span></span>
+          </div>`;
+        }
+        const meta = riskMeta(entry.slot.risk);
+        const status = recoStatus(entry);
+        const classes = `reco-row risk-${meta.key} ${isBest ? 'is-best' : ''} ${isCurrent ? 'is-current' : ''}`;
+        const rank = `<span class="reco-rank" aria-hidden="true">${isBest ? '<svg class="icon"><use href="#i-star"/></svg>' : entry.rank}</span>`;
+        const main = `<span class="reco-main"><span class="reco-name">${esc(entry.spot.name)}</span><span class="reco-meta">${esc(entry.availability)} · ${esc(status)}${isCurrent ? ' · affiché' : ''}</span></span>`;
+        const pill = riskPill(entry.slot.risk);
+        if (isCurrent) {
+          return `<div class="${classes}" data-reco-id="${entry.id}" aria-current="true" title="${esc(entry.slot.verdict)}">${rank}${main}${pill}</div>`;
+        }
+        return `<button class="${classes}" type="button" data-reco-id="${entry.id}" data-reco-spot="${entry.id}" data-reco-event="${reco.eventMs}"
+            title="${esc(entry.slot.verdict)} — afficher ${esc(entry.spot.name)} pour ce créneau"
+            aria-label="${esc(`${entry.spot.name}, ${meta.label}, ${status}. Afficher ce spot pour ce créneau.`)}">${rank}${main}${pill}</button>`;
+      }).join('');
+
+      return `<div class="reco">
+        <div class="reco-head">
+          <span class="reco-kicker"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>Spot à privilégier</span>
+          <span class="reco-hint">Touchez un spot pour afficher son détail</span>
+        </div>
+        <div class="reco-list">${rows}</div>
+      </div>`;
+    }
+
+    function buildOverview() {
+      const models = SPOT_IDS
+        .map(id => ({ id, spot: SPOTS[id], model: state.data[id] ? state.data[id].model : null }))
+        .filter(item => item.model);
+      if (!models.length) return null;
+
+      const pairs = [];
+      for (const item of models) {
+        for (const day of item.model.days) {
+          for (const slot of day.slots) pairs.push({ spotId: item.id, spot: item.spot, slot });
+        }
+      }
+      const upcoming = pairs.filter(pair => !pair.slot.past);
+      const pool = upcoming.length ? upcoming : pairs;
+      const bucket = ms => Math.round(ms / (30 * 60000));
+      // Même hiérarchie que la recommandation par créneau, appliquée d'abord au créneau puis au spot :
+      // le spot affiché dans « Meilleur créneau » est donc toujours celui recommandé pour ce créneau.
+      const bestPair = pool.slice().sort((a, b) =>
+        a.slot.risk - b.slot.risk ||
+        (Number(b.slot.inProgress) - Number(a.slot.inProgress)) ||
+        bucket(a.slot.startMs) - bucket(b.slot.startMs) ||
+        waveSortValue(a.slot) - waveSortValue(b.slot) ||
+        orientationRank(a.slot) - orientationRank(b.slot) ||
+        Math.abs(a.slot.wind.max - 15) - Math.abs(b.slot.wind.max - 15) ||
+        recoPreference(a.spotId) - recoPreference(b.spotId)
+      )[0] || null;
+
+      const baseDays = models[0].model.days;
+      const daySegments = baseDays.map(day => {
+        const remaining = pairs.filter(pair => pair.slot.day.key === day.key && !pair.slot.past);
+        const level = remaining.length ? Math.min(...remaining.map(pair => pair.slot.risk)) : null;
+        const label = level == null
+          ? `${day.weekdayFull} ${day.num} : journée terminée`
+          : `${day.weekdayFull} ${day.num} : ${riskMeta(level).label.toLowerCase()}`;
+        return { level, label };
+      });
+
+      const greenDays = daySegments.filter(segment => segment.level === 0).length;
+      const waterTemp = bestPair?.slot.temp.water
+        ?? upcoming.find(pair => pair.slot.temp.water != null)?.slot.temp.water
+        ?? pairs.find(pair => pair.slot.temp.water != null)?.slot.temp.water
+        ?? null;
+
+      return {
+        bestPair, daySegments, greenDays, waterTemp,
+        wetsuit: wetsuitFor(waterTemp)
+      };
+    }
+
+    function renderQuickRead() {
+      const overview = buildOverview();
+
+      if (!overview) {
+        const busy = SPOT_IDS.some(id => isBusy(state.data[id])) || state.loadingAll;
+        if (!busy) {
+          els.quickRead.innerHTML = [
+            qrItem({
+              icon: 'i-clock', label: 'Meilleur créneau à venir',
+              valueHtml: '<span class="qr-value">—</span>',
+              subHtml: 'Prévisions momentanément indisponibles.'
+            }),
+            qrItem({
+              icon: 'i-calendar', tone: 'sun', label: 'Jours favorables',
+              valueHtml: '<span class="qr-value">— <span class="qr-of">/ 10</span></span>',
+              subHtml: 'En attente d’une actualisation réussie.'
+            }),
+            qrItem({
+              icon: 'i-wetsuit', tone: 'coral', label: 'Combinaison conseillée',
+              valueHtml: '<span class="qr-value">—</span>',
+              subHtml: 'Température de l’eau indisponible.'
+            })
+          ].join('');
+        } else {
+          els.quickRead.innerHTML = skeletonQuickRead();
+        }
+        return;
+      }
+
+      // 1. Meilleur créneau à venir, tous spots confondus
+      let bestValue = '<span class="qr-value">—</span>';
+      let bestSub = 'Aucune fenêtre exploitable.';
+      if (overview.bestPair) {
+        const { slot, spot } = overview.bestPair;
+        bestValue = `<span class="qr-value">${esc(slot.day.short)} · ${fmtTime(slot.highTide.ms)}</span>${riskPill(slot.risk)}`;
+        const windowTxt = `${fmtTime(slot.startMs)} – ${fmtTime(slot.endMs)}`;
+        const lead = slot.risk === 2 ? 'Le moins défavorable' : 'À privilégier';
+        let note = `${lead} : <strong>${esc(spot.name)}</strong> · fenêtre ${windowTxt} · ${spot.tideWindowOnly ? 'PM ± 2 h' : 'toujours navigable'}`;
+        if (slot.inProgress) note += ' · en cours';
+        if (slot.risk > 0) note += ' · aucun créneau vert à venir';
+        bestSub = note;
+      }
+
+      // 2. Jours favorables (au moins un spot vert dans la journée)
+      const segmentLabel = 'Risque par jour, tous spots confondus : ' + overview.daySegments.map(seg => seg.label).join(' ; ');
+      const segments = `<div class="qr-segments" role="img" aria-label="${esc(segmentLabel)}">${overview.daySegments.map(seg => {
+        const cls = seg.level == null ? 'muted' : `risk-${riskMeta(seg.level).key}`;
+        return `<span class="qr-seg ${cls}" title="${esc(seg.label)}"></span>`;
+      }).join('')}</div>`;
+      const greenSub = overview.greenDays === 0
+        ? 'Aucun créneau faible à venir, tous spots confondus.'
+        : 'Vert = au moins un créneau faible, tous spots confondus.';
+
+      // 3. Combinaison conseillée (température de l'eau du meilleur créneau)
+      const wetsuit = overview.wetsuit;
+      const suitValue = wetsuit ? `<span class="qr-value">${esc(wetsuit.thickness)}</span>` : '<span class="qr-value">—</span>';
+      const suitSub = wetsuit
+        ? `Eau à ${fmtWater(overview.waterTemp)} °C · ${esc(wetsuit.extras)}.`
+        : 'Température de l’eau indisponible : prévoyez une tenue de saison.';
+
+      els.quickRead.innerHTML = [
+        qrItem({ icon: 'i-clock', label: 'Meilleur créneau à venir', valueHtml: bestValue, subHtml: bestSub }),
+        qrItem({
+          icon: 'i-calendar', tone: 'sun', label: 'Jours favorables',
+          valueHtml: `<span class="qr-value">${overview.greenDays} <span class="qr-of">/ 10</span></span>`,
+          subHtml: greenSub, extraHtml: segments
+        }),
+        qrItem({ icon: 'i-wetsuit', tone: 'coral', label: 'Combinaison conseillée', valueHtml: suitValue, subHtml: suitSub })
+      ].join('');
+    }
+
+    function errorCard(entry) {
+      return `<div class="state-card" role="alert">
+        <span class="state-icon" aria-hidden="true"><svg class="icon"><use href="#i-cloud-off"/></svg></span>
+        <h3>Les prévisions n’ont pas pu être chargées</h3>
+        <p>Le spot reste consultable dès qu’une source répond. Vérifiez votre connexion, puis réessayez.</p>
+        <p class="state-detail">${esc(entry.error || 'Erreur inconnue')}</p>
+        <button class="primary-btn" type="button" data-action="retry">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Réessayer
+        </button>
+      </div>`;
+    }
+
+    function criterionCardHtml({ key, label, icon, level, valueHtml, sub, title }) {
+      const meta = riskMeta(level);
+      return `<div class="criterion risk-${meta.key}" data-criterion="${key}" data-level="${level}" title="${esc(title)}">
+        <div class="crit-label"><svg class="icon" aria-hidden="true"><use href="#${icon}"/></svg>${esc(label)}</div>
+        <div class="crit-main"><span class="crit-value">${valueHtml}</span>${riskPill(level)}</div>
+        <div class="crit-sub">${esc(sub)}</div>
+      </div>`;
+    }
+
+    function criteriaHtml(slot) {
+      const wind = slot.wind;
+      const windValue = `${fmtWind(wind.max)} <small>nds</small>`;
+      const windSub = wind.gustMax == null ? 'rafales indisponibles' : `rafales ${fmtGust(wind.gustMax)} nds`;
+      const waveValue = slot.waves.max == null ? '—' : `${fmtWave(slot.waves.max)} <small>m</small>`;
+      const waveSub = slot.waves.period != null ? `période moy. ${fmtPeriod(slot.waves.period)} s` : 'période indisponible';
+      const coefTxt = slot.tide.coef == null ? '—' : fmtCoef(slot.tide.coef);
+      const tideSub = slot.tide.coef == null ? 'coefficient indisponible' : 'seuil rouge : plus de 90';
+      const levelWord = level => riskMeta(level).label.toLowerCase();
+      return `<div class="criteria" aria-label="Notes par critère">
+        <div class="criteria-head">
+          <span class="criteria-title"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Notes par critère</span>
+          <span class="criteria-hint">La plus mauvaise fixe la note globale</span>
+        </div>
+        <div class="criteria-grid">
+          ${criterionCardHtml({
+            key: 'wind', label: 'Vent', icon: 'i-wind', level: wind.level, valueHtml: windValue, sub: windSub,
+            title: `Vent : ${levelWord(wind.level)} — ${wind.reason}`
+          })}
+          ${criterionCardHtml({
+            key: 'waves', label: 'Vagues', icon: 'i-waves', level: slot.waves.level, valueHtml: waveValue, sub: waveSub,
+            title: `Vagues : ${levelWord(slot.waves.level)} — ${slot.waves.reason}`
+          })}
+          ${criterionCardHtml({
+            key: 'tide', label: 'Coeff. marée', icon: 'i-tide', level: slot.tide.level, valueHtml: coefTxt, sub: tideSub,
+            title: `Coeff. de marée : ${levelWord(slot.tide.level)} — ${slot.tide.reason}`
+          })}
+          ${criterionCardHtml({
+            key: 'orient', label: 'Orientation', icon: 'i-compass', level: slot.orient.level, valueHtml: esc(slot.orient.label), sub: slot.orient.note,
+            title: `Orientation : ${levelWord(slot.orient.level)} — ${slot.orient.reason}`
+          })}
+        </div>
+      </div>`;
+    }
+
+    function hourlyDetailHtml(slot) {
+      const hours = slot.hours || [];
+      if (!hours.length) return '';
+      const rows = hours.map(h => {
+        const isGustPeak = h.gust != null && slot.wind.gustMax != null && h.gust === slot.wind.gustMax;
+        const waveCell = h.wave == null
+          ? '—'
+          : `${fmtWave2(h.wave)} m${h.period != null ? ` · ${fmtPeriod(h.period)} s` : ''}`;
+        return `<div class="hour-row${isGustPeak ? ' hour-peak' : ''}">
+          <div class="hour-top">
+            <span class="hour-time">${fmtTime(h.t)}</span>
+            <span class="hour-dir">${cardinal(h.dir)} ${h.dir}°</span>
+          </div>
+          <div class="hour-data">
+            <span class="hour-item"><span class="hour-label">Vent</span><strong>${fmtWind(h.wind)}</strong> nds</span>
+            <span class="hour-item hour-gust"><span class="hour-label">Raf.</span><strong>${fmtGust(h.gust)}</strong> nds</span>
+            <span class="hour-item"><span class="hour-label">Vagues</span>${waveCell}</span>
+            <span class="hour-item"><span class="hour-label">Air</span>${fmtTemp(h.temp)}°</span>
+          </div>
+        </div>`;
+      }).join('');
+      const dayLabel = slot.day ? `${slot.day.weekdayFull} ${slot.day.num} ${slot.day.monthShort}` : slot.period;
+      return `<details class="hourly">
+        <summary class="hourly-summary">
+          <span class="hourly-title"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Détail horaire de la fenêtre</span>
+          <span class="hourly-count">${hours.length} relevés</span>
+          <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </summary>
+        <div class="hourly-body">
+          <p class="hourly-note">Valeurs horaires entre ${fmtTime(slot.startMs)} et ${fmtTime(slot.endMs)} (heure de Paris, ${esc(dayLabel)}). Les notes du créneau retiennent le maximum de vent, de rafales et de vagues ; la valeur encadrée signale le pic de rafale.</p>
+          <div class="hourly-list" aria-label="Détail horaire du créneau">
+            ${rows}
+          </div>
+        </div>
+      </details>`;
+    }
+
+    function slotPanelHtml(day, slot, slotIndex, active, spot) {
+      const meta = riskMeta(slot.risk);
+      const seaward = currentOrientation(spot.id);
+      const stateChip = slot.inProgress
+        ? '<span class="state-chip">En cours</span>'
+        : slot.past
+          ? '<span class="state-chip muted">Passé</span>'
+          : '';
+      const compassLabel = `Boussole : côte de référence ${cardinal(seaward)} ${seaward}°, vent de ${slot.wind.cardinal} ${slot.wind.dir}°, ${slot.orient.label}. La flèche suit le sens du vent.`;
+      const compass = compassSvg(seaward, slot.wind.dir, compassLabel, `${day.key}-${slotIndex}`);
+      const coefTxt = slot.highTide.coef == null ? '—' : fmtCoef(slot.highTide.coef);
+      const heightTxt = fmtTide(slot.highTide.height);
+      const gustTxt = fmtGust(slot.wind.gustMax);
+      const gustValue = slot.wind.gustMax == null ? '—' : `${gustTxt} <small>nds</small>`;
+
+      const keyFacts = `<div class="keyfacts" aria-label="Repères du créneau">
+        <div class="keyfact">
+          <span class="kf-label"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Pleine mer</span>
+          <strong class="kf-value">${fmtTime(slot.highTide.ms)}</strong>
+          <span class="kf-sub">heure de Paris</span>
+        </div>
+        <div class="keyfact">
+          <span class="kf-label"><svg class="icon" aria-hidden="true"><use href="#i-tide"/></svg>Coefficient</span>
+          <strong class="kf-value">${coefTxt}</strong>
+          <span class="kf-sub">hauteur ${heightTxt} m</span>
+        </div>
+        <div class="keyfact">
+          <span class="kf-label"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg>Rafales max</span>
+          <strong class="kf-value">${gustValue}</strong>
+          <span class="kf-sub">vent max ${fmtWind(slot.wind.max)} nds</span>
+        </div>
+      </div>`;
+
+      const wetsuitHtml = slot.wetsuit
+        ? `<div class="wetsuit">
+            <svg class="icon" aria-hidden="true"><use href="#i-wetsuit"/></svg>
+            <span class="wetsuit-text"><strong>Combinaison ${esc(slot.wetsuit.thickness)}</strong> · ${esc(slot.wetsuit.extras)}</span>
+            <span class="water">Air ${fmtTemp(slot.temp.air)}° · Eau ${fmtWater(slot.temp.water)} °C</span>
+          </div>`
+        : `<div class="wetsuit">
+            <svg class="icon" aria-hidden="true"><use href="#i-wetsuit"/></svg>
+            <span class="wetsuit-text"><strong>Combinaison :</strong> température de l’eau indisponible, prévoyez une tenue adaptée à la saison.</span>
+            <span class="water">Air ${fmtTemp(slot.temp.air)}°</span>
+          </div>`;
+
+      return `<section class="slot-panel risk-${meta.key} ${slot.past ? 'is-past' : ''} ${slot.inProgress ? 'is-progress' : ''}"
+          id="panel-${day.key}-${slotIndex}" role="tabpanel"
+          aria-labelledby="tab-${day.key}-${slotIndex}" data-panel="${slotIndex}" data-risk="${slot.risk}" tabindex="0" ${active ? '' : 'hidden'}>
+        <div class="slot-top">
+          <div class="slot-headline">
+            <p class="slot-kicker">${slot.period} · Pleine mer ± 2 h</p>
+            <div class="slot-window">
+              <span>${fmtTime(slot.startMs)}</span><span class="arrow" aria-hidden="true">→</span><span>${fmtTime(slot.endMs)}</span>
+              ${stateChip}
+            </div>
+          </div>
+          <span class="risk-badge risk-${meta.key}"><svg class="icon" aria-hidden="true"><use href="#${meta.icon}"/></svg>${meta.label}</span>
+        </div>
+        ${keyFacts}
+        <p class="verdict">${esc(slot.verdict)}</p>
+        ${recoBlockHtml(slot)}
+        <div class="slot-body">
+          <div class="conditions">
+            <div class="compass-wrap">
+              ${compass}
+              <span class="compass-caption">Flèche = sens du vent</span>
+            </div>
+            <div class="wind-box">
+              <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg>Vent max</div>
+              <div class="wind-speeds"><strong>${fmtWind(slot.wind.max)}</strong><span>nds</span></div>
+              <p class="wind-sub">Beaufort ${slot.wind.beaufort} · vent de ${slot.wind.cardinal} ${slot.wind.dir}°</p>
+              <p class="wind-sub wind-gust-line">Rafales max <strong>${gustTxt} nds</strong>${slot.wind.gustBeaufort != null ? ` · Beaufort ${slot.wind.gustBeaufort}` : ''}</p>
+            </div>
+          </div>
+          ${criteriaHtml(slot)}
+          ${wetsuitHtml}
+          ${hourlyDetailHtml(slot)}
+        </div>
+      </section>`;
+    }
+
+    function dayCardHtml(day, spot) {
+      const defaultIndex = day.defaultSlotIndex;
+      const defaultSlot = day.slots[defaultIndex] || null;
+      const risk = defaultSlot ? defaultSlot.risk : null;
+      const cardRiskCls = risk == null ? '' : `risk-${riskMeta(risk).key}`;
+      const weather = day.weather;
+      const tmin = fmtTemp(weather.tmin);
+      const tmax = fmtTemp(weather.tmax);
+      const temps = weather.tmin != null && weather.tmax != null ? `${tmin}–${tmax}°` : '';
+
+      const head = `<header class="day-head">
+        <div class="date-box" aria-hidden="true"><strong>${day.num}</strong><span>${esc(day.monthShort)}</span></div>
+        <div class="day-head-main">
+          <div class="day-title-row">
+            <h3 class="day-name" id="day-${day.key}-title">${esc(day.weekdayFull)}</h3>
+            ${day.isToday ? `<span class="today-chip">${TODAY_LABEL}</span>` : ''}
+          </div>
+          <div class="weather-line">
+            <span class="wx-chip wx-${weather.tone}" aria-hidden="true"><svg class="icon"><use href="#${weather.icon}"/></svg></span>
+            <span>${esc(weather.label)}</span>${temps ? `<span aria-hidden="true">·</span><span>${temps}</span>` : ''}
+          </div>
+        </div>
+        <span class="day-risk" data-day-risk>${defaultSlot ? riskPill(defaultSlot.risk) : ''}</span>
+      </header>`;
+
+      if (!day.slots.length) {
+        return `<article class="day-card ${day.isToday ? 'is-today' : ''}" data-day-card="${day.key}" aria-labelledby="day-${day.key}-title">
+          ${head}
+          <div class="slot-panel"><p class="verdict">Aucune pleine mer exploitable pour ce jour dans les données reçues.</p></div>
+        </article>`;
+      }
+
+      const tabs = day.slots.map((slot, slotIndex) => {
+        const meta = riskMeta(slot.risk);
+        const active = slotIndex === defaultIndex;
+        return `<button class="slot-tab risk-${meta.key}" type="button" role="tab"
+            id="tab-${day.key}-${slotIndex}" aria-controls="panel-${day.key}-${slotIndex}"
+            aria-selected="${active}" tabindex="${active ? '0' : '-1'}"
+            data-tab="${slotIndex}" data-day="${day.key}" data-risk="${slot.risk}" data-event="${slot.highTide.ms}">
+          <span class="tab-period">${slot.period}</span>
+          <span class="tab-time">PM ${fmtTime(slot.highTide.ms)}</span>
+          <span class="tab-risk"><i class="dot" aria-hidden="true"></i>${meta.label}</span>
+          ${slot.inProgress ? '<span class="tab-live">en cours</span>' : ''}
+        </button>`;
+      }).join('');
+
+      const panels = day.slots.map((slot, slotIndex) => slotPanelHtml(day, slot, slotIndex, slotIndex === defaultIndex, spot)).join('');
+
+      return `<article class="day-card ${cardRiskCls} ${day.isToday ? 'is-today' : ''}" data-day-card="${day.key}" aria-labelledby="day-${day.key}-title">
+        ${head}
+        <div class="slot-tabs" role="tablist" aria-label="Créneaux de pleine mer du ${esc(day.long)}">${tabs}</div>
+        <div class="slot-panels">${panels}</div>
+      </article>`;
+    }
+
+    function renderForecast() {
+      const spot = SPOTS[state.spotId];
+      const entry = state.data[state.spotId];
+      els.forecastEyebrow.textContent = `Prévisions · ${spot.name}, ${spot.city}`;
+
+      if (!entry.model) {
+        const failed = entry.status === 'error' && !isBusy(entry);
+        els.forecastSubtitle.textContent = failed ? 'Données indisponibles pour le moment.' : 'Chargement des modèles météo, vagues et marée…';
+        els.forecastContent.setAttribute('aria-busy', failed ? 'false' : 'true');
+        els.forecastContent.innerHTML = failed ? errorCard(entry) : skeletonForecast();
+        return;
+      }
+
+      const model = entry.model;
+      els.forecastSubtitle.textContent = `Pleine mer ± 2 h · heure de Paris · ${orientationLabelFor(spot)} · ${spot.tideWindowOnly ? 'navigable sur ce créneau uniquement' : 'toujours navigable'}`;
+
+      let html = '';
+      if (entry.staleError) {
+        html += `<div class="inline-alert" role="status">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p><strong>Actualisation impossible.</strong> ${esc(entry.staleError)} Les prévisions affichées datent de ${fmtTime(entry.loadedAt)}.</p>
+        </div>`;
+      }
+      if (model.partialMarine) {
+        html += `<div class="inline-alert" role="status">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p><strong>Vagues et température de l’eau indisponibles.</strong> Les notes sont majorées par prudence (orange minimum) ; le vent et la marée restent à jour.</p>
+        </div>`;
+      }
+      html += `<div class="forecast-grid">${model.days.map(day => dayCardHtml(day, spot)).join('')}</div>`;
+      els.forecastContent.innerHTML = html;
+      els.forecastContent.setAttribute('aria-busy', 'false');
+    }
+
+    function renderOrientationControl() {
+      if (!els.orientSlider) return;
+      const spot = SPOTS[state.spotId];
+      const deg = currentOrientation(spot.id);
+      const isDefault = deg === spot.seaward;
+      els.ocSpot.textContent = `· ${spot.name}`;
+      if (Number(els.orientSlider.value) !== deg) els.orientSlider.value = String(deg);
+      els.orientSlider.setAttribute('aria-valuetext', `${deg} degrés, ${cardinal(deg)}`);
+      els.orientValue.textContent = `${deg}° ${cardinal(deg)}`;
+      els.orientReset.disabled = isDefault;
+      els.orientReset.title = isDefault ? 'Orientation par défaut' : `Revenir à l’orientation par défaut (${spot.seaward}° ${cardinal(spot.seaward)})`;
+    }
+
+    function setSelectedOrientation(deg) {
+      const id = state.spotId;
+      const numeric = Number(deg);
+      if (!Number.isFinite(numeric)) return;
+      const value = ((Math.round(numeric) % 360) + 360) % 360;
+      if (state.orientations[id] === value) return;
+      state.orientations[id] = value;
+      saveOrientations();
+      rebuildModels();
+      renderQuickRead();
+      renderForecast();
+      renderOrientationControl();
+    }
+
+    function renderApp() {
+      renderLiveAndRefresh();
+      renderSpotButtons();
+      renderOrientationControl();
+      renderQuickRead();
+      renderForecast();
+    }
+
+    /* ======================================================================
+       8. INTERACTIONS
+       ====================================================================== */
+    function activateSlotTab(button, moveFocus = false) {
+      const card = button.closest('[data-day-card]');
+      if (!card) return;
+      const tabs = $$('[role="tab"][data-tab]', card);
+      const panels = $$('[data-panel]', card);
+      const index = Number(button.dataset.tab);
+
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel, i) => { panel.hidden = i !== index; });
+
+      const risk = Number(button.dataset.risk);
+      const meta = riskMeta(risk);
+      card.classList.remove('risk-green', 'risk-orange', 'risk-red');
+      card.classList.add(`risk-${meta.key}`);
+      const dayRisk = $('[data-day-risk]', card);
+      if (dayRisk) dayRisk.innerHTML = riskPill(risk);
+      if (moveFocus) button.focus();
+    }
+
+    function selectSpot(id) {
+      if (!SPOTS[id] || state.spotId === id) return;
+      state.spotId = id;
+      try { history.replaceState(null, '', `#${id}`); } catch (err) { /* file:// : on ignore */ }
+      renderApp();
+    }
+
+    function selectSpotForEvent(id, eventMs) {
+      if (!SPOTS[id] || !Number.isFinite(eventMs)) return;
+      if (state.spotId !== id) selectSpot(id);
+
+      // Retrouver le créneau correspondant au même événement de marée sur le spot d'arrivée.
+      const tabs = $$('#forecastContent [role="tab"][data-event]');
+      let target = null;
+      let bestDiff = Infinity;
+      for (const tab of tabs) {
+        const diff = Math.abs(Number(tab.dataset.event) - eventMs);
+        if (diff < bestDiff) { bestDiff = diff; target = tab; }
+      }
+      if (!target) return;
+      if (target.getAttribute('aria-selected') !== 'true') activateSlotTab(target);
+      target.focus({ preventScroll: true });
+      const card = target.closest('[data-day-card]');
+      if (card) {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+
+    function bindEvents() {
+      els.refreshBtn.addEventListener('click', () => loadAll());
+
+      els.orientSlider.addEventListener('input', event => setSelectedOrientation(Number(event.target.value)));
+      els.orientReset.addEventListener('click', () => setSelectedOrientation(SPOTS[state.spotId].seaward));
+
+      els.spotPicker.addEventListener('click', event => {
+        const btn = event.target.closest('.spot-card');
+        if (btn) selectSpot(btn.dataset.spot);
+      });
+      els.spotPicker.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+        const buttons = $$('.spot-card', els.spotPicker);
+        const current = buttons.indexOf(document.activeElement);
+        if (current < 0) return;
+        event.preventDefault();
+        const dir = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1;
+        const next = buttons[(current + dir + buttons.length) % buttons.length];
+        next.focus();
+      });
+
+      els.forecastContent.addEventListener('click', event => {
+        const retry = event.target.closest('[data-action="retry"]');
+        if (retry) {
+          els.refreshBtn.focus({ preventScroll: true });
+          loadAll();
+          return;
+        }
+        const reco = event.target.closest('[data-reco-spot]');
+        if (reco) {
+          selectSpotForEvent(reco.dataset.recoSpot, Number(reco.dataset.recoEvent));
+          return;
+        }
+        const tab = event.target.closest('[role="tab"][data-tab]');
+        if (tab) activateSlotTab(tab);
+      });
+
+      els.forecastContent.addEventListener('keydown', event => {
+        const tab = event.target.closest('[role="tab"][data-tab]');
+        if (!tab) return;
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        const tablist = tab.closest('[role="tablist"]');
+        if (!tablist) return;
+        const tabs = $$('[role="tab"][data-tab]', tablist);
+        const current = tabs.indexOf(tab);
+        if (current < 0) return;
+        let next = current;
+        if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        event.preventDefault();
+        activateSlotTab(tabs[next], true);
+      });
+
+      // Sur mobile / tablette, les conseils sont repliés par défaut ; ouverts sur desktop.
+      const tipsMq = window.matchMedia('(max-width: 1140px)');
+      els.tipsCard.open = !tipsMq.matches;
+      const onTipsBreakpoint = event => { els.tipsCard.open = !event.matches; };
+      if (tipsMq.addEventListener) tipsMq.addEventListener('change', onTipsBreakpoint);
+      else if (tipsMq.addListener) tipsMq.addListener(onTipsBreakpoint);
+    }
+
+    /* ======================================================================
+       9. DÉMARRAGE (fetch au montage, à chaque ouverture de la page)
+       ====================================================================== */
+    function init() {
+      els.livePill = $('#livePill');
+      els.liveText = $('#liveText');
+      els.refreshBtn = $('#refreshBtn');
+      els.refreshLabel = $('#refreshLabel');
+      els.quickRead = $('#quickRead');
+      els.forecastEyebrow = $('#forecastEyebrow');
+      els.forecastSubtitle = $('#forecastSubtitle');
+      els.forecastContent = $('#forecastContent');
+      els.spotPicker = $('#spotPicker');
+      els.tipsCard = $('#tipsCard');
+      els.orientSlider = $('#orientSlider');
+      els.orientValue = $('#orientValue');
+      els.orientReset = $('#orientReset');
+      els.ocSpot = $('#ocSpot');
+      const yearEl = $('#year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      initState();
+      bindEvents();
+      renderSkeletons();
+      renderSpotButtons();
+      loadAll();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+  </script>
+</body>
+</html>
